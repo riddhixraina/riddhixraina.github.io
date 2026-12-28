@@ -1,0 +1,285 @@
+import { DocuDiagram, WoundDiagram } from '../figures/Diagrams'
+
+// The longer engineering record for each case study, taken from repositories, commit history and docs.
+// journey: how the design changed. flow: one request, step by step; `at` names the Pipeline items it touches.
+// parts: component, its job, why it was chosen. trade: for each decision in cases.jsx, the other option and the cost.
+export const depth = {
+  dolmen: {
+    journey: [
+      ['Start with failures', 'We read through 60 projects that stalled between 2022 and 2026. Most stopped at the grid queue or the council vote, and few because of climate or cost.'],
+      ['Turn that into a model', 'Local permission became one of seven factors in the score, with the same weight as water.'],
+      ['Listen after scoring', 'A score built from yearly datasets can’t see last week’s hearing. I added a pipeline that reads bills, councils, news and public posts, and moves places up or down.'],
+      ['Hackathon to company', 'We built the first version for the iMasons challenge in October 2026. It won, we founded Dolmen, and we joined the iMasons Accelerator.'],
+    ],
+    flow: [
+      ['Public datasets are joined to counties', 'Tables by county code, points by location, rasters by land share, and grid or water regions by overlapping area.', ['Public datasets', 'County features']],
+      ['Impossible places drop out', 'More than half protected land, under 3% buildable, over 50 km from a 230 kV line, or an active moratorium.', ['Hard rules']],
+      ['The rest are scored', 'Seven factors are combined by multiplication. Any factor below 0.15 also removes the county.', ['Combined score']],
+      ['Local news is read', 'Gemini returns a stance, a summary, a place and any alert for each item.', ['Community signals', 'Gemini reader']],
+      ['The ranking moves', 'Positive sentiment and incentives lift a county. Restrictions lower it, and a moratorium removes it.', ['Community re-rank', 'Site finder', 'Community pulse']],
+    ],
+    parts: [
+      ['Parquet and NumPy', 'Store county features and score them all at once', 'Changing a weight has to re-rank 3,109 counties immediately'],
+      ['FastAPI', 'One ranking endpoint that takes weights and returns a shortlist', 'The model is Python, so the service can call it directly'],
+      ['Scheduled collectors', 'Poll 11 sources, from every 15 minutes to once a day', 'News moves by the hour and the Federal Register by the day'],
+      ['SQLite', 'Keeps collected items and alerts', 'One writer and a small volume don’t need a database server'],
+      ['React and Mapbox', 'Map, trade-offs and live feed', 'A siting question starts with a place'],
+    ],
+    trade: [['Give bad land a low score and keep it in the list', 'A threshold can reject a county that’s only just over the line'], ['A weighted average', 'It’s harder to explain, and a single wrong input can sink a good county'], ['Fill gaps with a national average', 'Some comparisons are missing a factor'], ['Collect from any page we can reach', 'We miss conversations that have no public feed']],
+    extra: 'To see how much the default weights matter, the model is also run with 2,000 random sets of weights, counting how often each county stays in the top ten.',
+  },
+  ally: {
+    flow: [
+      ['A student adds their schedule', 'Classes, buildings and what they need from a route.', ['Schedule', 'Access needs']],
+      ['Ally checks the day', 'It decides which of the four services can help.', ['Assistant']],
+      ['A route is planned', 'If a path isn’t accessible, it looks for one that is.', ['Google Maps']],
+      ['The student hears early', 'A text goes out before class, with a calendar reminder.', ['Twilio', 'Google Calendar']],
+      ['An email is ready', 'If an accommodation is needed, a draft is waiting for the student to read and send.', ['Gmail']],
+    ],
+    parts: [
+      ['Base44', 'Hosts the app, its accounts and its data', 'The hackathon was built around it, and it left our time for the assistant'],
+      ['Assistant', 'Turns a situation into calls to the right service', 'Students describe a problem, not an integration'],
+      ['Twilio', 'Sends text alerts', 'A text arrives without an app being open'],
+      ['Google Maps, Calendar and Gmail', 'Routes, class times and email', 'Students already keep this information there'],
+    ],
+    trade: [['Push notifications', 'Every text costs money and has to be short'], ['Send the email automatically', 'It takes the student one more step'], ['Ask students to enter their timetable again', 'Ally depends on permissions the student can withdraw']],
+  },
+  pod: {
+    journey: [
+      ['The whiteboard', 'We began with a bigger idea: pool a building’s buying power, and partner with local shops on a two-way marketplace.', 'whiteboard'],
+      ['Cut to one problem', 'The small-order fee was the part a resident feels today, so the shared grocery cart came first. Local shops stayed as sample partners in the app.'],
+      ['From one prompt to four agents', 'The first prompt bar planned and matched groceries in one worker. Adding brands meant reading live websites, which is slower, so the work was split and run in parallel.'],
+      ['Drop what didn’t help', 'A store price comparison was replaced by brand shopping. “Schedule for later” became a list of open carts you can join.'],
+      ['Test the unhappy path', 'We ran a full cart, a cart that never filled and an order that failed twice. In the last one, $24.46 came back on the payment provider’s own record.'],
+    ],
+    flow: [
+      ['A resident types one sentence', 'The server queues it and the screen shows progress as it happens.', ['“Taco night for 4 and a slim wallet”']],
+      ['The planner splits it', 'Groceries go one way and brand items another.', ['Planner']],
+      ['Two agents search at once', 'One reads the catalog. The other opens the brand’s own pages.', ['Grocer', 'Brand scout']],
+      ['Plain code checks the result', 'Prices come from the saved page, never from the browser.', ['Checker']],
+      ['The resident keeps what they want', 'Nothing counts until a person approves it. Their card is then held.', ['Resident approves']],
+      ['The cart closes itself', 'At the deadline a workflow locks the cart, charges every hold and places one order. Too little in the cart releases the holds. Two failed orders refund everyone.', ['Step Functions']],
+    ],
+    parts: [
+      ['DynamoDB', 'All app data in one table', 'A share and the cart total change in one transaction, so two neighbors joining at once can’t lose money'],
+      ['SQS and Lambda', 'Run prompts and brand visits', 'A slow website can’t hold up the app'],
+      ['Step Functions', 'Lock, charge, order, confirm or refund', 'Each step of moving money is recorded and can be retried'],
+      ['Whop', 'Holds a card when you join, charges it when the cart closes', 'Its payment form can hold a card without charging it. The hosted checkout can’t'],
+      ['Claude Sonnet and Haiku', 'Sonnet plans, Haiku matches', 'Planning needs the stronger model. Matching runs often and has to be quick'],
+      ['Netlify', 'Serves the app, the API and live totals', 'The browser talks to one place and never holds a service key'],
+    ],
+    trade: [['Let the agent check out for you', 'Shopping takes one more tap'], ['Charge everyone when they join', 'Holds expire, so a cart can only be planned six days ahead'], ['Show who is in the cart', 'You can’t ask a neighbor what they’re getting'], ['Ask a model to judge the result', 'Rules have to be written and kept up to date by hand']],
+    arch: { src: 'pod', w: 2600, h: 1400, sm: 1000, alt: 'Pod’s architecture: Netlify serves the app and API, AWS stores data and closes carts, Whop holds cards, Claude plans the list and a String browser reads brand sites', caption: 'Our original diagram. Yellow marks test mode or a simulated step. Dashed lines were built and then switched off on the live site.' },
+    extra: 'We also decided against a vector database. The catalog has about 160 products, so searching it in memory is instant.',
+  },
+  preppilot: {
+    journey: [
+      ['Agree the contracts', 'Four people were building at once, so messages, tables and permissions were written down before the code. Changing a contract took its own pull request.'],
+      ['Work against a fake server', 'Each of us could run the whole app on a laptop without waiting for a teammate or an AWS account.'],
+      ['Connect the real parts', 'The interviewer went in after the editor, question pipeline and code runner. Hint levels were then tuned against the real model.'],
+      ['Attack it', 'Thirty attacks in ten groups ran against the live system, with the output check on and then off.'],
+    ],
+    flow: [
+      ['The candidate sends a message', 'The code and the message are saved first, so the interviewer always sees the latest version.', ['Editor and chat']],
+      ['One function answers it', 'A conditional write makes sure a repeated event is answered once.', ['One Lambda per message']],
+      ['The model asks for what it needs', 'It can read the code, run the tests or request a hint.', ['Six tools']],
+      ['The reply is checked three ways', 'The guardrail, the pattern check and the reviewer each look for a different kind of leak.', ['Guardrail', 'Pattern check', 'Reviewer model']],
+      ['Only then does it go out', 'A reply that gives too much away is rewritten once. If that fails, a prepared question takes its place.', ['Sent, rewritten once, or replaced']],
+    ],
+    parts: [
+      ['Lambda', 'Runs one turn of the interview', 'Interviews are mostly waiting, and nothing runs while the candidate thinks'],
+      ['DynamoDB', 'Session, chat and the hint count', 'Conditional writes stop two messages from using the same hint'],
+      ['WebSocket API', 'Carries chat and test results', 'The interviewer has to be able to speak first'],
+      ['SQS and Fargate', 'Run the candidate’s code', 'Unknown code stays isolated from everything else'],
+      ['Transcribe and Polly', 'Voice in both directions', 'Spoken answers pass through the same checks as typed ones'],
+    ],
+    trade: [['Tell the model to keep the answer secret', 'The interviewer can’t compare the code with the reference solution'], ['Let the model decide when to help', 'Three hints may be too few for some people'], ['Send the reply and log a warning', 'A candidate sometimes gets a stock question'], ['Measure leaks only', 'More runs to pay for and read']],
+    arch: { src: 'preppilot', w: 2000, h: 823, sm: 1000, alt: 'PrepPilot’s architecture on AWS: the browser reaches realtime and session functions through API Gateway; the interviewer agent, code runner and question pipeline share one DynamoDB table', caption: 'The team’s diagram of the whole system. I built the interviewer agent, its checks and the voice path.' },
+  },
+  docuflow: {
+    journey: [
+      ['Extraction first', 'The first job was getting reliable fields out of a PDF, along with their place on the page.'],
+      ['From search to rules', 'Finding the right clause is only half the job. Gemini turns the clause into a pricing rule, and ordinary code applies the rule to the invoice.'],
+      ['Show the evidence', 'The interface gained marked-up PDFs, questions inside each table row and a report for a whole batch of invoices.'],
+      ['Write it up', 'We submitted on 10 November 2025 and presented at the finals five days later. In 2026 I wrote a guide to the method for LandingAI.'],
+    ],
+    flow: [
+      ['An auditor uploads a PDF', 'The file is stored and its type decides which fields to look for.', ['PDF upload']],
+      ['LandingAI reads it', 'It returns fields, tables and coordinates.', ['LandingAI extraction']],
+      ['Everything is stored together', 'Fields go into columns and passages become vectors, in one database.', ['PostgreSQL', 'pgvector']],
+      ['The matching clause is found', 'Gemini writes the clause as a rule, and code checks each line against it.', ['Compliance check', 'Anomaly detection']],
+      ['The auditor sees where', 'The mismatch is boxed on the original page, and the chat can answer follow-up questions.', ['Marked-up PDF', 'Audit chat']],
+    ],
+    parts: [
+      ['LandingAI ADE', 'Fields and coordinates from PDFs', 'Plain text extraction loses the position, and the position is the evidence'],
+      ['PostgreSQL with pgvector', 'Fields and passages', 'One database can filter by vendor and search by meaning in the same query'],
+      ['Gemini', 'Embeddings, rules and chat', 'Contract wording varies too much for fixed patterns'],
+      ['Rule engine', 'Decides whether a line is overcharged', 'The same invoice has to get the same answer every time'],
+      ['React and TypeScript', 'Upload, tables, reports and PDF view', 'Typed responses stopped half-read documents from reaching the screen'],
+    ],
+    trade: [['Keep the text and discard the layout', 'Extraction is slower and tied to one provider'], ['Keyword search', 'Similar clauses can be confused, so the clause is always shown'], ['A server that’s always on', 'The first document after a quiet spell takes longer']],
+    arch: { Fig: DocuDiagram, caption: 'Redrawn from the diagram we made during the hackathon.' },
+  },
+  'wound-care-billing': {
+    journey: [
+      ['Get everything first', 'The first milestone did nothing clever. It fetched every record and saved the raw bytes.'],
+      ['Meet the real data', 'The live API didn’t match its examples. We changed the parser and reran it on what we’d already saved.'],
+      ['Read in tiers', 'Structured answers are parsed directly. A language model only reads what’s left as free text.'],
+      ['Hand over the rules', 'Billing rules moved into a file a biller can edit and export to Excel.'],
+    ],
+    flow: [
+      ['Every record is queued', 'Three facilities, 300 patients and four kinds of record each.', ['Records API']],
+      ['Refused requests wait and retry', 'The delay grows and follows the server’s advice when there is any.', ['Retrying client']],
+      ['The raw reply is saved', 'Nothing after this point talks to the API.', ['Raw responses']],
+      ['Facts are read and checked', 'A fact that can’t be found in the note is left empty.', ['Gemini', 'Source check']],
+      ['Rules make the call', 'Bill, don’t bill, or ask a person.', ['Billing rules']],
+      ['A biller confirms', 'Each fact links to the sentence it came from.', ['Dashboard']],
+    ],
+    parts: [
+      ['DuckDB', 'Raw replies, progress and decisions', 'It’s one file with no server, and it can query JSON directly'],
+      ['Circuit breaker', 'Pauses fetching during a real outage', 'It separates “slow down” from “I’m broken”'],
+      ['Gemini', 'Reads free-text notes', 'Notes describe the same wound in many different ways'],
+      ['Editable rules', 'Turn facts into a decision', 'Coverage rules change more often than code should'],
+    ],
+    trade: [['Retry immediately and give up after a few tries', 'A full run takes minutes when it could take seconds'], ['Trust the model’s confidence score', 'Some true facts are dropped because the wording differs'], ['Ask the model whether to bill', 'Someone has to maintain the rules']],
+    arch: { Fig: WoundDiagram, caption: 'Redrawn from our hackathon plan, and updated to match what we built.' },
+    extra: 'I ran the pipeline again in December 2026 against its bundled test server. It completed all 1,203 calls through 490 refusals and 38 simulated failures, and gave the same 67, 203 and 30.',
+  },
+  'triton-kernels': {
+    journey: [
+      ['Fuse three operations', 'The normalization, the residual add with normalization, and the gated activation, each checked against PyTorch.'],
+      ['Measure bandwidth', 'Timing alone said “faster”. Comparing with the hardware limit showed how much was left.'],
+      ['Add training', 'Each kernel got a backward pass that saves less than autograd does.'],
+      ['Test in context', 'A full decoder layer and a CUDA version showed what the kernels are worth outside a microbenchmark.'],
+    ],
+    flow: [
+      ['Standard PyTorch launches six programs', 'Each one loads the tensor from GPU memory and stores it again.', ['Six GPU programs']],
+      ['The fused kernel loads it once', 'One read of the input is all it needs.', ['Read once']],
+      ['The work stays on the chip', 'Squares, means and scaling live in registers.', ['Compute on the chip']],
+      ['One result is written', 'Nothing in between is sent back to memory.', ['Write once']],
+      ['Training reuses one number per row', 'The backward pass rebuilds the rest from it.', ['One number per row', 'Matching gradients']],
+    ],
+    parts: [
+      ['Triton', 'The three kernels', 'It gives control over memory without writing CUDA by hand'],
+      ['PyTorch autograd functions', 'Connect the kernels to training', 'The kernels can replace the originals without changing the model'],
+      ['CUDA C++', 'A second version of one kernel', 'It shows whether Triton leaves speed behind'],
+      ['CPU interpreter tests', 'Check results without a GPU', 'Mistakes show up on a laptop first'],
+    ],
+    trade: [['Report the speedup alone', 'Peak bandwidth differs by GPU, so the figure doesn’t carry over'], ['Let autograd save everything', 'The backward pass has to be derived and tested by hand'], ['Write everything in CUDA', 'Triton adds a compiler that also has to be understood']],
+  },
+  'llm-quantization': {
+    journey: [
+      ['A plain comparison', 'Three versions of one model, the same prompts, one number each.'],
+      ['A result that couldn’t be true', 'The first-token time beat the hardware. The cause was a cache, and the measurement was rewritten.'],
+      ['Longer prompts', 'A second run at 2,048 tokens tested the explanation. The advantage disappeared sooner, as expected.'],
+    ],
+    flow: [
+      ['One version of the model loads', 'Each runs in its own process, because GPU memory isn’t fully released between models.', ['16-bit', '8-bit GPTQ', '4-bit AWQ']],
+      ['Requests arrive together', 'From one at a time to 64.', ['1 to 64 requests', '512 or 2,048 tokens']],
+      ['Speed is recorded', 'Total throughput, then the first token and each later one for a single request.', ['Throughput', 'First token']],
+      ['Quality is recorded', 'How surprised the model is by ordinary text. Lower is better.', ['Perplexity']],
+    ],
+    parts: [
+      ['vLLM', 'Serves all three versions', 'It’s a real serving engine, so batching behaves as it would in production'],
+      ['AWQ, 4-bit', 'The smallest weights', 'It moves a quarter of the bytes per token'],
+      ['GPTQ, 8-bit', 'The middle option', 'It nearly keeps the original quality'],
+      ['WikiText-2', 'The quality test', 'It’s a common reference, and quick to run'],
+    ],
+    trade: [['Test one request at a time', 'Four times as many runs'], ['Use one prompt length', 'A second full set of results to explain'], ['Report speed only', 'Perplexity is a rough guide and doesn’t measure answers directly']],
+    extra: 'With 2,048-token prompts and 64 requests, 4-bit was 14% slower than 16-bit.',
+  },
+  'edge-cache': {
+    journey: [
+      ['Build the simulator', 'Three eviction policies behind one interface, a hash ring and a traffic generator, in October 2025.'],
+      ['Distrust two equal numbers', 'A year later I noticed that TTL and LRU gave identical results, and found that nothing had ever expired.'],
+      ['Move to simulated time', 'Every cache now receives the time of the request. I fixed the failing tests and measured everything again.'],
+    ],
+    flow: [
+      ['A request arrives', 'A few files get most of the traffic, as they do on the web.', ['100,000 requests']],
+      ['The ring picks a server', 'The file’s position decides, so every request for it goes to the same place.', ['Hash ring']],
+      ['The cache answers or misses', 'A full cache drops something first, according to its policy.', ['8 servers', 'LFU, LRU or TTL']],
+      ['Misses reach the origin', 'These are the requests the design is trying to avoid.', ['10,000 files']],
+    ],
+    parts: [
+      ['Policy interface', 'One shape for LRU, LFU and TTL', 'A new policy can be tested without changing the simulator'],
+      ['Hash ring', 'Maps files to servers', 'Losing a server should affect only its own files'],
+      ['Traffic generator', 'Repeatable requests from a seed', 'Every policy has to face the same traffic'],
+      ['Streamlit', 'An interactive dashboard', 'Changing a setting shows the effect right away'],
+    ],
+    trade: [['Divide by the number of servers', 'The ring takes memory and a search for each request'], ['One position per server', 'A longer ring to search'], ['Use fresh random traffic each time', 'Results depend on the chosen seeds, so three are averaged']],
+  },
+  'sec-filings-agent': {
+    flow: [
+      ['Reports become two stores', 'Exact figures go to a database and passages to a search index. Both keep the page number.', ['15 annual reports', 'DuckDB', 'ChromaDB']],
+      ['The agent reads the question', 'It picks one tool or both.', ['Gemini']],
+      ['Numbers are traced', 'Each figure in the draft is matched to something a tool returned.', ['Number check']],
+      ['The answer cites a page', 'It’s the printed number, so you can open the report and look.', ['Answer']],
+    ],
+    parts: [
+      ['PyMuPDF', 'Text with page numbers', 'A citation is only useful if it points at a page'],
+      ['DuckDB', '120 checked figures', 'Ranking and growth are exact in SQL'],
+      ['ChromaDB', '6,248 passages', 'Filters by company and year keep one report’s words out of another’s answer'],
+      ['Gemini', 'Chooses tools and writes the answer', 'Questions come in plain language and often need both stores'],
+    ],
+    trade: [['Search the text for figures too', 'Every new kind of figure needs its own mapping'], ['Let it run any query', 'It can’t save anything it works out'], ['Ask the model to be careful', 'Some answers are generated twice']],
+  },
+  specterross: {
+    flow: [
+      ['Case files go in', 'Each PDF is stored whole, and also split into passages that can be searched.', ['AWS Lambda', 'Delta Tables', 'Unity Catalog volume']],
+      ['Gemini writes a summary', 'The agent carries it through the whole trial.', ['Case summary']],
+      ['You make your argument', 'Audio streams to the agent as you speak.', ['Browser', 'ElevenLabs agent']],
+      ['It answers, or you cut in', 'Speaking stops the playback immediately.', ['Browser', 'ElevenLabs agent']],
+      ['The trial is remembered', 'Transcripts join the case files, so earlier statements can be used against you.', ['Transcript', 'Delta Tables']],
+    ],
+    parts: [
+      ['ElevenLabs', 'Speech in, reasoning, speech out', 'One streaming service avoids three separate waits'],
+      ['Databricks Delta Tables', 'Passages, vectors and transcripts', 'New evidence can arrive mid-trial without anyone reading a half-written update'],
+      ['Unity Catalog volume', 'Original case files', 'Gemini reads the whole document from it'],
+      ['AWS Lambda', 'Processes uploads', 'Uploads are rare and heavy, which suits a function that runs on demand'],
+    ],
+    trade: [['Wait for the full reply, then speak', 'Text can’t be checked as a whole before it’s heard'], ['Take turns', 'Background noise can stop the opponent by mistake'], ['Rely on search alone', 'The summary has to be kept short, so it leaves things out']],
+    arch: { src: 'specter', w: 1280, h: 805, sm: 800, alt: 'SpecterRossAI’s architecture: the browser connects to an ElevenLabs agent by WebSocket, while AWS Lambda embeds case files into Databricks and Gemini writes a summary', caption: 'The team’s original diagram, from our repository.' },
+  },
+  'astro-rag': {
+    journey: [
+      ['A whiteboard debate', 'The first hours went on choosing a problem worth a day of work. We ended with the whole pipeline sketched out.'],
+      ['More than text', 'Much of a paper’s evidence is in charts and tables, so those are read and described as well.'],
+      ['Papers first, web by choice', 'A web search helped with recent topics. It became a switch, so a reader always knows which kind of answer they have.'],
+    ],
+    flow: [
+      ['Papers are read ahead of time', 'Text, tables and figure descriptions are extracted.', ['PDF to text', 'Figures and tables']],
+      ['They’re split and indexed', 'Each passage keeps the name of its paper.', ['Passages', 'Vectorize', 'D1']],
+      ['A question arrives', 'It becomes a vector and the closest passages are found.', ['Chat', 'Vectorize']],
+      ['Weak matches are dropped', 'If none are left, the answer says so.', ['Relevance cutoff']],
+      ['The answer shows its sources', 'Gemini writes from the passages and each one is listed.', ['Gemini', 'Sources']],
+    ],
+    parts: [
+      ['Workers', 'Runs the whole server', 'There was no time to manage machines'],
+      ['Vectorize', 'Finds passages by meaning', '“Weightlessness” should match “microgravity”'],
+      ['D1', 'Keeps the text and its source', 'A vector alone can’t be cited'],
+      ['Gemini', 'Describes figures and writes answers', 'One model handles both images and text'],
+    ],
+    trade: [['Always give an answer', 'It declines some questions it could have attempted'], ['Index the text only', 'Reading each paper takes longer'], ['Cut cleanly every 8,000 characters', 'The index is a little larger']],
+  },
+  wildfire: {
+    journey: [
+      ['A single ratio', 'The first version multiplied old counts by a fixed number for each month. Hiding a year showed that it was biased.'],
+      ['Let it vary', 'The second let the ratio change with how active the region was. That fixed some places and not others.'],
+      ['Find the missing cause', 'Splitting off small fires and masking gas flares fixed the regions that were still failing.'],
+    ],
+    flow: [
+      ['Detections are placed on a grid', 'Each square counts once per satellite per day.', ['MODIS', 'VIIRS', 'Active cell-days']],
+      ['Industrial heat is removed', 'Flares burn every night and aren’t wildfires.', ['Gas-flare mask']],
+      ['The model learns the overlap', 'Nine years when both sensors were flying, region by region.', ['Regional model']],
+      ['A hidden year tests it', 'The prediction is compared with what VIIRS really saw.', ['Held-out years']],
+      ['The old record is translated', 'Years before 2012 are now in the same units as today.', ['Calendar', 'Hot spots']],
+    ],
+    parts: [
+      ['TypeScript library', 'Grid, model and tests', 'The same code runs in the batch job and in the service'],
+      ['PostgreSQL', 'The finished history', 'Two decades of daily records need proper indexes'],
+      ['D1', 'The last few days', 'New detections are small, frequent and later replaced'],
+      ['Cloudflare Workers', 'Archive service and scheduled updates', 'Updates run on a timer with no server to look after'],
+    ],
+    trade: [['Compare raw detections', 'The counts lose detail below 5.5 km'], ['One multiplier for every month', 'More parameters, and regions with little data can’t support them'], ['Hide random days', 'Fewer, harsher tests'], ['Treat missing days as zero', 'Some months stay incomplete']],
+  },
+}

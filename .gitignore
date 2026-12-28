@@ -27,3 +27,8 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+.ssr
+
+# Group photos waiting for consent, and the private build that shows them
+pending
+dist-review

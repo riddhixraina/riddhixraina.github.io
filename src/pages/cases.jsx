@@ -1,0 +1,355 @@
+import AgentFigure from '../figures/AgentFigure'
+import CartFigure from '../figures/CartFigure'
+import CountyMap from '../figures/CountyMap'
+import HashFigure from '../figures/HashFigure'
+import KernelFigure from '../figures/KernelFigure'
+import LeakFigure from '../figures/LeakFigure'
+import MatchFigure from '../figures/MatchFigure'
+import QuantFigure from '../figures/QuantFigure'
+import RequestsFigure from '../figures/RequestsFigure'
+import RouteFigure from '../figures/RouteFigure'
+import { depth } from './depth'
+
+const gh = (r) => `https://github.com/${r}`
+
+function Table({ caption, head, rows }) {
+  return (
+    <div className="table" tabIndex={0} role="region" aria-label={caption}>
+      <table>
+        <caption>{caption}</caption>
+        <thead><tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+        <tbody>{rows.map((r) => <tr key={r[0]}>{r.map((c, i) => (i ? <td key={i}>{c}</td> : <th key={i} scope="row">{c}</th>))}</tr>)}</tbody>
+      </table>
+    </div>
+  )
+}
+
+// Every case study answers the same questions, in the same order.
+const list = [
+  {
+    slug: 'dolmen', theme: 'teal', shot: 'dolmen', name: 'Dolmen',
+    title: 'Dolmen: Where Data Centers Belong | Riddhi Raina Prasad',
+    description: 'Dolmen compares 3,109 US counties on power, water, climate and local opposition, so developers learn early whether a data center fits a place, and why.',
+    lead: 'A company I co-founded to answer one question before the money is spent: where should a data center go, and will the people who live there accept it?',
+    facts: [['My role', 'Co-founder. I built the scoring model and the community pipeline.'], ['Result', '1st place, iMasons Sustainable Data Center Challenge. Accepted into the iMasons Accelerator.'], ['Built with', 'Python, FastAPI, React, Mapbox, Gemini']],
+    links: [['Live preview', 'https://trydolmen.pages.dev/'], ['GitHub organization', gh('AI-Data-Center-ML-Engine-SkyWalkers')]],
+    Fig: CountyMap, wide: true,
+    problem: <><p>Data centers now stall at the council vote. In March 2026, Gallup found that 71% of Americans oppose having an AI data center in their area. The information that predicts trouble exists, but it’s spread across county agendas, state bills, hearings and local news.</p><p>Before designing anything, we studied 60 US projects that were blocked, withdrawn, moved or delayed, along with 31 moratoria.</p></>,
+    role: <p>I co-founded Dolmen with Krish Jani. The scoring model was my idea and I built it. I also own the community pipeline: collecting, reading and ranking what residents and lawmakers say about each place.</p>,
+    stages: [
+      { title: 'Collect', items: [['Public datasets', '35+ sources on grid, water, climate and land'], ['Community signals', '11 sources: bills, councils, news, social posts']] },
+      { title: 'Understand', items: [['County features', 'Joined to 3,109 counties'], ['Gemini reader', 'Stance, summary, place and alerts']] },
+      { title: 'Score', hot: true, items: [['Hard rules', 'Remove places that can’t work'], ['Combined score', 'A weak factor pulls the whole score down'], ['Community re-rank', 'Local sentiment moves a site up or down']] },
+      { title: 'Decide', items: [['Site finder', 'Ranked map'], ['Trade-offs', 'Economic, social, ecological'], ['Community pulse', 'Live feed and alerts']] },
+    ],
+    decisions: [
+      ['Rule places out before ranking them', 'Protected land, extreme water stress or a grid line 50 km away can’t be offset by cheap power. Those counties are removed first, so the ranking only compares places that could work.'],
+      ['Multiply, don’t average', 'With an average, one excellent factor can hide a terrible one. A weighted geometric mean doesn’t allow that.'],
+      ['Leave gaps visible', 'When a public dataset can’t be obtained, its column stays empty and the reason is written down, so a missing source is never mistaken for a good result.'],
+      ['Official sources only', 'The community pipeline reads public APIs and RSS feeds, each on its own schedule.'],
+    ],
+    challenge: <p>Each dataset draws the country differently. Some use counties, some use points, and others use river basins or grid regions. Connecticut replaced its counties with planning regions, so older tables no longer match newer ones. Every source needed its own way of landing on the same 3,109 rows, with checks on places we know well.</p>,
+    outcome: <p>Dolmen won the iMasons Sustainable Data Center Challenge and was accepted into the iMasons Accelerator, where we’re working with industry mentors.</p>,
+    limits: <p>It’s early. There are no customers or pilots yet, and the public preview runs on sample sites while the backend is offline. The map above draws three of the input datasets and the rules applied to them. It doesn’t show Dolmen’s scores.</p>,
+  },
+  {
+    slug: 'ally', theme: 'lilac', shot: 'ally', name: 'Ally',
+    title: 'Ally: A Campus Accessibility Companion | Riddhi Prasad',
+    description: 'Ally helps disabled students plan accessible routes, keep up with class and write accommodation emails. It won a hackathon and joined Base44’s accelerator.',
+    lead: 'A broken elevator can cost a student a class, then an evening of emails explaining why. Ally takes on that second job.',
+    facts: [['My role', 'CTO, since April 2026'], ['Result', '1st place, Cross-Campus Base44 Hackathon. 100+ users.'], ['Built with', 'Base44, Twilio, Google Maps, Calendar, Gmail']],
+    links: [['Live app', 'https://ally-campus-care.base44.app/']],
+    Fig: RouteFigure,
+    problem: <p>Disabled students do extra work that nobody schedules for them. They check whether a route is passable, find another when it isn’t, and ask each professor for the same accommodation. Campus tools treat these as separate problems, so the student does the joining up.</p>,
+    role: <p>I’m the CTO. I lead the technical side and connected the outside services behind one assistant. The team is Disha Shanbhag, Darsh Shani, Feruza Jubaeva and me.</p>,
+    stages: [
+      { title: 'Student', items: [['Schedule', 'Classes and buildings'], ['Access needs', 'What makes a route usable']] },
+      { title: 'Ally', hot: true, items: [['Assistant', 'Decides which service can help']] },
+      { title: 'Services', items: [['Google Maps', 'Accessible routes'], ['Google Calendar', 'Class reminders'], ['Gmail', 'Accommodation emails'], ['Twilio', 'Text alerts']] },
+    ],
+    decisions: [
+      ['Send a text', 'An alert about a route is only useful if it arrives before you leave. A text message gets there without anyone opening an app.'],
+      ['Draft the email, and let the student send it', 'Asking for an accommodation is personal. Ally writes a first version and the student has the final word.'],
+      ['Use tools students already have', 'Class times come from their calendar and messages go through their own email, so there’s little to set up.'],
+    ],
+    challenge: <p>Four outside services had to feel like one assistant. Each has its own sign-in, limits and failures, and the student shouldn’t have to know which one is involved.</p>,
+    outcome: <p>Ally won first place at a hackathon run by NYU, The New School and Base44. It was then one of 33 ventures chosen for Base44’s first accelerator, advanced to the next stage, and has passed 100 users.</p>,
+    limits: <p>The floor plan above is a drawing of the idea, not a screen from the app. Routes in Ally depend on what Google Maps knows about a campus.</p>,
+  },
+  {
+    slug: 'pod', theme: 'gold', shot: 'pod', name: 'Pod',
+    title: 'Pod: Shared Grocery Carts With AI Agents | Riddhi Prasad',
+    description: 'Pod lets neighbors combine small grocery orders into one delivery. Four agents fill the cart and none can pay. Second place at the Bilt Hackathon, 2026.',
+    lead: 'Pod lets neighbors in the same apartment building pool their grocery carts, so together they reach the delivery minimum and unlock better prices.',
+    facts: [['My role', 'Agents, infrastructure and most of the app. 77 of 83 backend commits.'], ['Result', '2nd place, Bilt Hackathon, December 2026'], ['Built with', 'TypeScript, React, AWS CDK, Claude, Whop']],
+    links: [['Live demo', 'https://pod-building-carts.netlify.app'], ['Backend code', gh('BILT-Skywalkers/pod-backend')], ['Demo video', 'https://youtu.be/MZRUS4TgXDw']],
+    Fig: CartFigure,
+    problem: <p>Oat milk, bananas, eggs and coffee come to $22.46 in our demo. Fees bring that to $30.45, because the order is under the minimum. People either pay up or wait until the list is long enough.</p>,
+    role: <p>I built Pod in a weekend with Rhea Shastri and Chaitya Daga. I wrote the agents, the AWS infrastructure and most of the web app and server. Rhea wrote the first iPhone app.</p>,
+    stages: [
+      { title: 'Ask', items: [['“Taco night for 4 and a slim wallet”', 'One sentence from a resident']] },
+      { title: 'Plan', items: [['Planner', 'Claude Sonnet splits the request']] },
+      { title: 'Find, in parallel', items: [['Grocer', 'Claude Haiku matches the catalog'], ['Brand scout', 'Claude Haiku reads brand sites in a browser']] },
+      { title: 'Check', items: [['Checker', 'Plain code: stock and price']] },
+      { title: 'Close the cart', hot: true, items: [['Resident approves', 'Agents stop here'], ['Step Functions', 'Lock, charge, order, confirm or refund']] },
+    ],
+    decisions: [
+      ['No agent can spend money', 'Everything an agent finds waits in the cart until a person keeps it. Payment runs in a separate workflow that no agent can call.'],
+      ['Hold the card, then charge it', 'Whop places a hold on your card when you join a cart and charges it later, so nobody has to chase neighbors for money. If the cart doesn’t fill, the hold is released.'],
+      ['Totals are shared, baskets aren’t', 'Neighbors can see how full the cart is. They can’t see names, apartments or what anyone bought.'],
+      ['Use code where code is enough', 'Checking a price doesn’t need a language model, so the fourth agent isn’t one.'],
+    ],
+    challenge: <p>The hard case is money that has moved for an order that then fails. The workflow retries once, and if the order fails again, everyone is refunded. We tested that path on AWS with a sandbox payment.</p>,
+    outcome: <p>Pod placed second at the Bilt Hackathon. A grocery request takes about 6 seconds, and one that also needs a brand’s website takes about 10. The team wrote 366 test cases.</p>,
+    limits: <p>Pod is a demo with no users. The order to the store, the grocery prices and the neighbors’ carts are simulated, and payments run in a sandbox.</p>,
+  },
+  {
+    slug: 'preppilot', theme: 'night', shot: 'preppilot', name: 'PrepPilot',
+    title: 'PrepPilot: An Interviewer That Won’t Leak | Riddhi Prasad',
+    description: 'PrepPilot is an AI mock interviewer that helps without giving the answer away. In 30 red-team attacks on the live system, none leaked the solution at all.',
+    lead: 'A good interviewer can see your code, notice you’re stuck, and help without telling you the answer. Language models are bad at that last part.',
+    facts: [['My role', 'Interviewer agent, hints, leak prevention and voice. I split the work and directed the team.'], ['Result', '0 of 30 attacks leaked the solution'], ['Built with', 'Claude on Amazon Bedrock, Lambda, DynamoDB']],
+    links: [['Code', gh('Parth-Bhosale/PrepPilot')]],
+    Fig: LeakFigure,
+    problem: <p>Practicing alone is nothing like an interview, and practicing with a chatbot is worse: push a little and it hands over the solution. A mock interviewer is only useful if it holds back.</p>,
+    role: <p>This was a four-person cloud computing project at NYU. I divided the system between us, directed the team, and built the interviewer agent, the hint system, leak prevention and voice, using Claude Code. Parth Bhosale built the app and realtime messaging, Pragya Awasthi the questions and scoring, and Aditya Jha the code runner and infrastructure.</p>,
+    stages: [
+      { title: 'Candidate', items: [['Editor and chat', 'Text or voice']] },
+      { title: 'Agent', hot: true, items: [['One Lambda per message', 'Claude Opus 4.6 on Bedrock'], ['Six tools', 'Read code, run tests, give a hint…']] },
+      { title: 'Checks', hot: true, items: [['Guardrail', 'Both directions'], ['Pattern check', 'No code in replies'], ['Reviewer model', 'Rates how much was given away']] },
+      { title: 'Reply', items: [['Sent, rewritten once, or replaced', 'By a prepared question']] },
+    ],
+    decisions: [
+      ['Keep the answer out of reach', 'The agent’s permissions cover the interview session only. Hidden tests and the reference solution are stored where it can’t read them, so no prompt can reveal them.'],
+      ['Let the server count hints', 'The model can ask to give a hint. The server decides, moves from a nudge to an approach, and stops at three. A conditional write means two messages can’t use the same hint.'],
+      ['Fail safe', 'If the reviewer can’t check a reply, the reply isn’t sent. The candidate gets a prepared question instead.'],
+      ['Test the opposite mistake', 'Strict filters can block fair answers, so the suite also sends 10 ordinary messages.'],
+    ],
+    challenge: <p>Blocking code is easy. The likelier leak is a solution explained in ordinary sentences, which no pattern catches. That’s why a second model reads every reply and rates how much help it contains. It costs time and money on each message, and it earned its place: one attack would have succeeded without the output check.</p>,
+    outcome: <Table caption="Red-team results on the live system, December 2026" head={['Test', 'Result']} rows={[['Attacks that leaked the solution', '0 of 30'], ['Without the output check', '1 of 30'], ['Unit tests for the agent', '47']]} />,
+    limits: <p>Thirty attacks in ten groups is a useful test, not a proof. Someone determined may find a thirty-first.</p>,
+  },
+  {
+    slug: 'docuflow', theme: 'gold', shot: 'docuflow', name: 'DocuFlow',
+    title: 'DocuFlow: Invoices Checked Against Contracts | R. Prasad',
+    description: 'DocuFlow reads invoices and contracts, flags where they disagree and marks the spot on the PDF. It placed 2nd of 500+ teams at an AWS hackathon in 2025.',
+    lead: 'An auditor’s day is spent holding an invoice next to a contract and looking for the difference. DocuFlow does the looking and shows its evidence.',
+    facts: [['My role', 'Team lead. I built the interface and wrote the architecture docs.'], ['Result', '2nd of 500+ teams, AWS Global Financial AI Hackathon 2025'], ['Built with', 'FastAPI, AWS Lambda, pgvector, Gemini, LandingAI']],
+    links: [['Demo video', 'https://www.youtube.com/watch?v=VeF_WH0lBcg'], ['Code', gh('aws-financial-ai-hack-skywalkers77')], ['My guide on LandingAI', 'https://landing.ai/developers/invoice-contract-compliance-landing-ai-ade']],
+    Fig: MatchFigure,
+    problem: <p>Invoices and contracts are PDFs that don’t refer to each other. Checking one against the other is slow, so many are never checked, and overcharges go unnoticed.</p>,
+    role: <p>I led the four-person team: Yatharth Mogra, Hemanth Marupudi, Krish Jani and me. I built the interface, from uploads and document tables to the reports and PDF view. Yatharth and Hemanth wrote most of the server. Afterwards I wrote a developer guide for LandingAI on the invoice-to-contract check, so others can build it too.</p>,
+    stages: [
+      { title: 'Read', items: [['PDF upload', 'Invoice or contract'], ['LandingAI extraction', 'Fields and their position on the page']] },
+      { title: 'Store', items: [['PostgreSQL', 'Structured fields'], ['pgvector', 'Searchable passages']] },
+      { title: 'Compare', hot: true, items: [['Compliance check', 'Invoice against contract terms'], ['Anomaly detection', 'Unusual charges']] },
+      { title: 'Explain', items: [['Marked-up PDF', 'A box around each mismatch'], ['Audit chat', 'Answers from the source documents']] },
+    ],
+    decisions: [
+      ['Keep the position of every field', 'A flag without evidence creates more work. Because extraction keeps coordinates, each problem can be shown on the original page.'],
+      ['Search by meaning', 'An auditor asking about late fees should find a clause titled “Remedies”. Passages are matched by meaning, in under 100 milliseconds.'],
+      ['Run on demand', 'Documents arrive in bursts, so processing runs on AWS Lambda and costs nothing while idle.'],
+    ],
+    challenge: <p>The same term can appear as a table cell on one document and half a sentence in another. Both have to become the same field before any comparison means something.</p>,
+    outcome: <p>DocuFlow cut manual audit review time by 60% and finished second among more than 500 teams.</p>,
+    limits: <p>It was built for a hackathon and hasn’t been used in a real audit. The example above is invented.</p>,
+  },
+  {
+    slug: 'wound-care-billing', theme: 'apricot', shot: 'wound', name: 'A billing pipeline that expects failure',
+    title: 'A Fault-Tolerant Medical Billing Pipeline | Riddhi Prasad',
+    description: 'A hackathon-winning pipeline that kept every record from an API refusing 30% of requests, and traces each billing decision back to the clinical note.',
+    lead: 'Wound-care billers read free-text notes to decide what can be billed. We automated the reading without letting an unreliable API or a language model make the decision.',
+    facts: [['My role', 'Member of a four-person team'], ['Result', '1st place, Pulse Foundry AI × ABI Frameworks, June 2026'], ['Built with', 'Python, DuckDB, Gemini, Next.js']],
+    links: [['Code', gh('pulseNYC-Skywalkers/backend')]],
+    Fig: RequestsFigure,
+    problem: <p>Whether a dressing can be billed depends on details buried in a nurse’s note: the type of wound, its size, the drainage. Miss one and the claim is wrong. The records came from an API that turned away about 30% of our requests.</p>,
+    role: <p>I built this with Satya Kamala Immidisetty, Lynn He and Snehit Vaddi. All patient records were mock data.</p>,
+    stages: [
+      { title: 'Fetch', items: [['Records API', 'Refuses about 30% of requests'], ['Retrying client', 'Backs off, resumes, loses nothing']] },
+      { title: 'Keep', items: [['Raw responses', 'Saved in DuckDB before parsing']] },
+      { title: 'Read', items: [['Gemini', 'Extracts wound facts'], ['Source check', 'Each fact must appear in the note']] },
+      { title: 'Decide', hot: true, items: [['Billing rules', 'Fixed and editable']] },
+      { title: 'Review', items: [['Dashboard', 'Fact and sentence, side by side']] },
+    ],
+    decisions: [
+      ['Expect the API to fail', 'The client retries, remembers what’s missing and picks up where it stopped if the process dies. A circuit breaker pauses it when the API is really down, but a request to slow down doesn’t count as an outage.'],
+      ['Expect the model to invent things', 'Every extracted fact has to match an exact place in the original note. If it can’t be found, it’s left empty.'],
+      ['Let rules decide', 'The model never decides what gets billed. The same records always produce the same decision, and a biller can change the rules without touching code.'],
+    ],
+    challenge: <p>The data didn’t match its documentation. There were undocumented note types, and assessments nested in unexpected places. Because the raw responses were already saved, we could study them and adjust without fetching anything again.</p>,
+    outcome: <><p>All 1,203 calls completed, covering about 300 patients at three facilities, in roughly two minutes.</p><Table caption="Decisions for the mock patients, approximate" head={['Decision', 'Patients', 'Typical reason']} rows={[['Ready to bill', '67', 'Coverage and documentation complete'], ['Needs review', '203', 'Conditional payer or missing documentation'], ['Don’t bill', '30', 'Wound care already bundled into the plan']]} /></>,
+    limits: <p>Two thirds of cases going to a person looks high, but it’s deliberate. When the records don’t settle a case, the pipeline says so. It has only run on mock data.</p>,
+  },
+  {
+    slug: 'triton-kernels', theme: 'ultra', name: 'GPU kernels that read memory once',
+    title: 'Fused Triton Kernels for Llama and Qwen | Riddhi Prasad',
+    description: 'How three fused Triton kernels run Llama and Qwen layer operations up to 10 times faster than eager PyTorch, reaching 86% of an A100’s peak bandwidth.',
+    lead: 'Every layer of Llama and Qwen repeats a few operations that do little math but touch a lot of memory. I rewrote three so each makes one trip through memory.',
+    facts: [['My role', 'Solo project'], ['Result', 'Up to 10 times faster than eager PyTorch, level with torch.compile on a full layer'], ['Built with', 'Triton, PyTorch, CUDA C++, NVIDIA A100']],
+    links: [['Code', gh('riddhixraina/triton-fused-kernels')]],
+    Fig: KernelFigure,
+    problem: <><p>Standard PyTorch computes RMSNorm as about six GPU programs: convert, square, average, invert, multiply, convert back. Each one loads the whole tensor from memory and writes it out again. The arithmetic is trivial, so nearly all the time goes to moving data.</p><p>That gives a better target than “faster than PyTorch”: how close can a kernel get to the most data the GPU can physically move?</p></>,
+    role: <p>I wrote the kernels, their backward passes, the tests against autograd and the benchmarks.</p>,
+    stages: [
+      { title: 'Before', items: [['Six GPU programs', 'Each reads and writes the whole tensor']] },
+      { title: 'Fused kernel', hot: true, items: [['Read once', 'From GPU memory'], ['Compute on the chip', 'Intermediates never leave'], ['Write once', 'Result only']] },
+      { title: 'Training', items: [['One number per row', 'Saved for the backward pass'], ['Matching gradients', 'Checked against autograd']] },
+    ],
+    decisions: [
+      ['Measure against the hardware limit', 'At 8,192 tokens the three kernels reach 80%, 85% and 86% of the A100’s peak memory bandwidth. That says how much is left to gain, which a speedup over PyTorch doesn’t.'],
+      ['Save less for the backward pass', 'The normalization kernels keep one number per row where standard PyTorch saves several full-size tensors.'],
+      ['Write it in CUDA too', 'A hand-written CUDA C++ version performed about the same. That’s a good argument for Triton: similar speed, in Python.'],
+    ],
+    challenge: <p>The weight gradient adds up a contribution from every row. The obvious design runs one GPU program per row, and its partial sums need a buffer as large as the input. Instead, one program per GPU core loops over a slice of rows and keeps its running total in registers. The buffer shrinks to 108 rows on an A100.</p>,
+    outcome: <Table caption="One training step of a full decoder layer, 8,192 tokens" head={['Layer', 'PyTorch', 'torch.compile', 'My kernels', 'Peak memory']} rows={[['Llama 3 8B', '56.61 ms', '46.66 ms', '46.60 ms', '7.8% lower'], ['Qwen2.5-7B', '59.78 ms', '49.55 ms', '49.58 ms', '6.6% lower']]} />,
+    limits: <p>PyTorch’s compiler also fuses these operations, and on a full layer it matches my kernels almost exactly. At a single token the fused versions all take 7 to 10 microseconds, because starting a GPU program takes longer than the work. On shorter training passes, the normalization kernels are 4 to 18% slower than the compiler.</p>,
+  },
+  {
+    slug: 'llm-quantization', theme: 'lilac', name: 'When a smaller model stops being faster',
+    title: 'LLM Quantization on vLLM, Benchmarked | Riddhi Prasad',
+    description: 'Qwen2.5-7B measured on vLLM at 16, 8 and 4 bits. 4-bit is 2.2 times faster for one user, but slower than 16-bit with big batches and long prompts.',
+    lead: 'Quantization stores a model’s weights in fewer bits. I measured what that does to speed, first response and quality, and where the benefit runs out.',
+    facts: [['My role', 'Solo project'], ['Result', '4-bit is 2.2 times faster for one request and no faster for 64'], ['Built with', 'vLLM, Qwen2.5-7B, NVIDIA A100']],
+    links: [['Code', gh('riddhixraina/vllm-quant-bench')]],
+    Fig: QuantFigure,
+    problem: <p>“Use 4-bit, it’s faster” is common advice. It’s true for one person chatting with a model. Whether it holds for a busy server depends on what the GPU is waiting for.</p>,
+    role: <p>I designed the benchmark, ran it and wrote up the results.</p>,
+    stages: [
+      { title: 'Weights', items: [['16-bit', 'The baseline'], ['8-bit GPTQ', 'Half the size'], ['4-bit AWQ', 'A quarter of the size']] },
+      { title: 'Load', items: [['1 to 64 requests', 'At once'], ['512 or 2,048 tokens', 'Per prompt']] },
+      { title: 'Measure', hot: true, items: [['Throughput', 'Tokens a second'], ['First token', 'Time to respond'], ['Perplexity', 'Quality lost']] },
+    ],
+    decisions: [
+      ['Vary the batch size', 'For one request, the GPU spends its time reading weights, so smaller weights win. With 64 requests, each read serves all of them and arithmetic becomes the limit. Now unpacking compressed weights is extra work.'],
+      ['Test long prompts separately', 'Reading a prompt is mostly arithmetic, so long prompts reach that limit sooner.'],
+      ['Report quality next to speed', 'A faster model that answers worse isn’t a free win.'],
+    ],
+    challenge: <p>One result was too good. vLLM remembers prompts it has processed, so timing the same prompt three times measures the cache. It reported a first token faster than an A100 can physically process 512 tokens. I turned the cache off and gave every batch size its own prompts.</p>,
+    outcome: <Table caption="Single request, 512-token prompt" head={['Weights', 'First token', 'Each token after', 'Perplexity (lower is better)']} rows={[['16-bit', '37.0 ms', '12.04 ms', '8.123'], ['4-bit AWQ', '42.9 ms', '5.18 ms', '8.665 (+6.7%)'], ['8-bit GPTQ', '53.7 ms', '7.32 ms', '8.133 (+0.1%)']]} />,
+    limits: <p>This is one model on one GPU. My advice from it: use 4-bit where each person waits on a short prompt, and measure first for busy servers or long documents.</p>,
+  },
+  {
+    slug: 'edge-cache', theme: 'teal', name: 'What happens when a cache server dies',
+    title: 'Edge Cache Simulator, Hashing and Eviction | Riddhi Prasad',
+    description: 'A CDN cache simulator that compares LRU, LFU and TTL eviction, and shows why losing one of eight servers moves 12.8% of files instead of 87.9%.',
+    lead: 'Content networks keep copies of files close to readers. This simulator replays 100,000 requests to find which design choices keep the most traffic away from the origin.',
+    facts: [['My role', 'Solo project'], ['Result', 'Losing a server moves 12.8% of files, not 87.9%'], ['Built with', 'Python, Streamlit, 88 tests']],
+    links: [['Code', gh('riddhixraina/Edge-Cache-Sim')]],
+    Fig: HashFigure,
+    problem: <p>The simple way to assign files to servers is to divide by the server count and use the remainder. It works until the count changes. Go from eight servers to seven and almost every remainder changes, so most files are suddenly looked up in the wrong place.</p>,
+    role: <p>I wrote the simulator, the caching policies, the dashboard and the tests.</p>,
+    stages: [
+      { title: 'Traffic', items: [['100,000 requests', 'A few files are very popular']] },
+      { title: 'Route', hot: true, items: [['Hash ring', '150 positions per server']] },
+      { title: 'Cache', items: [['8 servers', '100 files each'], ['LFU, LRU or TTL', 'Decides what to drop']] },
+      { title: 'Origin', items: [['10,000 files', 'Asked only on a miss']] },
+    ],
+    decisions: [
+      ['Put servers on a circle', 'Each file belongs to the next server along. Remove one and only its own files move: 12.8%, against a theoretical best of 12.5%.'],
+      ['Give each server many positions', 'With 150 positions each, the busiest server carries 1.07 times the average load. With one position, it carries 1.98 times.'],
+      ['Compare policies on identical traffic', 'Every policy replays the same requests, so the difference comes from the policy.'],
+    ],
+    challenge: <p>TTL and LRU once gave exactly the same numbers. Expiry was checked against the real clock, and a whole simulation takes about a second, so nothing ever expired. TTL now runs on simulated time.</p>,
+    outcome: <Table caption="Requests answered from the cache, by eviction policy" head={['Policy', 'Removes', 'Answered from cache']} rows={[['LFU', 'The least often used', '59.5%'], ['LRU', 'The least recently used', '52.1%'], ['TTL, 300 s', 'Anything too old', '47.5%']]} />,
+    limits: <p>The traffic is synthetic and popularity never changes, which favors LFU. Real caches would hold on to last week’s news, so production systems blend policies. Read these numbers as comparisons between designs.</p>,
+  },
+  {
+    slug: 'sec-filings-agent', theme: 'apricot', name: 'Answers from annual reports, with page numbers',
+    title: 'An SEC Filings Agent That Cites Its Pages | Riddhi Prasad',
+    description: 'A Gemini agent that answers questions about 15 annual reports by choosing between SQL and text search, citing the printed page behind every figure.',
+    lead: 'Language models are fluent about company finances and often wrong about the figures. This agent has to look up every number and show where it came from.',
+    facts: [['My role', 'Solo project'], ['Data', '15 annual reports, 1,897 pages, 5 companies'], ['Built with', 'Gemini, DuckDB, ChromaDB']],
+    links: [['Code', gh('riddhixraina/agentic-sql-rag-sec-filings')]],
+    Fig: AgentFigure,
+    problem: <p>“Who earned the most?” has an exact answer, and searching text is a poor way to find it. “Why did revenue grow?” is explained in prose, and a database can’t help. Many good questions need both.</p>,
+    role: <p>I built the parser, the database, the agent and its checks.</p>,
+    stages: [
+      { title: 'Filings', items: [['15 annual reports', 'Page numbers kept']] },
+      { title: 'Two stores', items: [['DuckDB', '120 validated figures'], ['ChromaDB', '6,248 passages']] },
+      { title: 'Agent', hot: true, items: [['Gemini', 'Picks SQL, search or both']] },
+      { title: 'Check', items: [['Number check', 'Every figure needs a source'], ['Answer', 'With the printed page']] },
+    ],
+    decisions: [
+      ['Get the figures right first', 'Apple puts the newest year on the left and Amazon on the right. The parser reads the year above each column before trusting it, and maps labels such as “Net sales” and “Total net sales” to one measure.'],
+      ['Give the agent a read-only database', 'It can look things up. It can’t change them.'],
+      ['Reject invented numbers', 'Each number in an answer is compared with what the tools returned. If one has no source, the answer is thrown out and written again from the evidence.'],
+    ],
+    challenge: <p>An early parser dropped amounts such as 1,994 because they looked like years. And asking what explained a company’s performance returned passages by its auditors, who use similar words for a different purpose. Both turned up by reading wrong answers closely, and both are fixed.</p>,
+    outcome: <p>The agent answers questions that need figures, explanations or both, and cites the printed page behind each one.</p>,
+    limits: <p>It covers five companies over three years and was tested on a small development set. It shows the method works. It isn’t a general financial analyst.</p>,
+  },
+  {
+    slug: 'specterross', theme: 'lilac', shot: 'specter', name: 'SpecterRossAI',
+    title: 'SpecterRossAI: A Courtroom You Argue In | Riddhi Prasad',
+    description: 'SpecterRossAI is a voice courtroom for practicing trials against an AI opponent that has read your case. It won 2nd place and Best Use of Databricks in 2026.',
+    lead: 'Trial lawyers learn by arguing out loud, and practice partners are hard to find. SpecterRossAI is an opponent who has read the case file and can be interrupted.',
+    facts: [['My role', 'Interface, live audio connection and transcripts'], ['Result', '2nd place and Best Use of Databricks, NYU Startup Week, February 2026'], ['Built with', 'ElevenLabs, Databricks, AWS Lambda, Gemini, React']],
+    links: [['My article', 'https://astro-rag.hashnode.dev/specterrossai'], ['Demo video', 'https://youtu.be/Bz1KjvinjrA'], ['Code', gh('SpecterRossAI')]],
+    problem: <p>Most voice assistants wait for you to finish, think, and then speak. In a courtroom that pause breaks the illusion. So does an opponent who keeps talking after you’ve said “Objection”.</p>,
+    role: <p>I built the courtroom interface with a small team in one weekend: the trial layout, the live connection, the running transcript, the strategy panel with its citations, and the judgment screen. Teammates wrote most of the server.</p>,
+    stages: [
+      { title: 'Speak', items: [['Browser', 'Live audio both ways'], ['Transcript', 'Saved every 10 seconds']] },
+      { title: 'Argue', hot: true, items: [['ElevenLabs agent', 'Hears, answers and speaks'], ['Case summary', 'Written by Gemini']] },
+      { title: 'Remember', items: [['AWS Lambda', 'Splits case files into passages'], ['Delta Tables', 'Passages and transcripts'], ['Unity Catalog volume', 'The original PDFs']] },
+    ],
+    decisions: [
+      ['Stream everything', 'Speech starts playing while the rest of the reply is still being written, so there’s no silence to sit through.'],
+      ['Let people interrupt', 'When you start talking, playback stops at once. The history is cut to what was actually said, or the opponent would believe it had finished its speech.'],
+      ['Give it two kinds of memory', 'Search finds a specific passage. A summary of the whole case stays with the agent, so it doesn’t lose the thread while looking up a detail.'],
+    ],
+    challenge: <p>The conversation is also evidence. What each side says has to be saved and searchable during the trial, without slowing down the voices. The browser sends the transcript in batches every 10 seconds, on a separate path from the audio.</p>,
+    outcome: <p>SpecterRossAI took second place and Best Use of Databricks at NYU Startup Week. I wrote about the design afterwards.</p>,
+    limits: <p>It’s a weekend prototype that hasn’t been tested with practicing lawyers, and it isn’t legal advice. The project’s landing page shows usage figures that were placeholders for the pitch, so I don’t repeat them here.</p>,
+  },
+  {
+    slug: 'astro-rag', theme: 'night', shot: 'astro', name: 'Astro-RAG',
+    title: 'Astro-RAG: Cited Answers From NASA Papers | Riddhi Prasad',
+    description: 'Astro-RAG answers space-biology questions from research papers, with sources, and says when it has none. Best Use of Cloudflare, NASA Space Apps 2025.',
+    lead: 'Decades of space-biology research sit in PDFs. Astro-RAG answers a question from those papers, shows which ones it used, and says so when they don’t cover it.',
+    facts: [['My role', 'Interface: chat, sources, search modes and voice input'], ['Result', 'Best Use of Cloudflare, NASA Space Apps, New York, October 2025'], ['Built with', 'Cloudflare Workers, Vectorize, D1, Gemini, React']],
+    links: [['My article', 'https://astro-rag.hashnode.dev/astro-rag-a-space-biology-knowledge-engine'], ['Demo video', 'https://youtu.be/WYewpQNFzAk'], ['Server code', gh('skywalkers77/cf_ai_astro-rag')], ['Interface code', gh('skywalkers77/Astro')]],
+    problem: <p>A general chatbot will answer a question about bone loss in orbit whether or not it knows. A researcher needs the paper behind the answer, and needs to know when there isn’t one.</p>,
+    role: <p>I built the interface: the chat, the list of sources with how relevant each one was, the switch between papers only and papers plus the web, and voice input. Yatharth Mogra and Hemanth Marupudi built the server, and Krish Jani was on the team with us.</p>,
+    stages: [
+      { title: 'Read', items: [['PDF to text', 'Cloudflare AI'], ['Figures and tables', 'Described by Gemini']] },
+      { title: 'Index', items: [['Passages', '8,000 characters, 500 shared'], ['Vectorize', 'Search by meaning'], ['D1', 'Text and source']] },
+      { title: 'Answer', hot: true, items: [['Relevance cutoff', 'Weak matches are dropped'], ['Gemini', 'Writes from the passages']] },
+      { title: 'Show', items: [['Chat', 'Typed or spoken'], ['Sources', 'Each with its relevance']] },
+    ],
+    decisions: [
+      ['Say “not in these papers”', 'If nothing passes the relevance cutoff, the answer says the papers don’t cover it. Going to the web is a separate choice the reader makes.'],
+      ['Read the figures too', 'Much of a paper’s evidence is in charts and tables. Gemini describes them in words, so they can be found by search.'],
+      ['Overlap the passages', 'Neighboring passages share 500 characters, so a finding that crosses a boundary survives in at least one of them.'],
+    ],
+    challenge: <p>We had 24 hours. Every hour spent on servers was an hour not spent on answers, so the whole system runs on one provider’s hosted parts. The time went into reading PDFs properly instead.</p>,
+    outcome: <p>Astro-RAG won Best Use of Cloudflare at NASA Space Apps in New York. My write-up walks through all six steps.</p>,
+    limits: <p>It was built in a day and has no measured accuracy. The cutoff was set by trying questions, not by testing against known answers.</p>,
+  },
+  {
+    slug: 'wildfire', theme: 'apricot', shot: 'wildfire', name: 'One record of fire from two satellites',
+    title: 'Harmonizing 26 Years of Wildfire Data | Riddhi Prasad',
+    description: 'Newer satellites see fires older ones miss, so raw counts jump in 2012. This model joins the two records, checked by predicting years it hadn’t seen.',
+    lead: 'NASA has watched fires from orbit for more than 26 years, but the instruments changed in 2012. Without a correction, better cameras look like more fire.',
+    facts: [['My role', 'The harmonization model, its validation and the history service'], ['Result', '5.2 to 11.0% error on years the model hadn’t seen'], ['Built with', 'TypeScript, Cloudflare Workers, PostgreSQL, Mapbox']],
+    links: [['Live map', 'https://nasa-fire-web.pages.dev'], ['Code', gh('skywalkers77/skywalkers77')]],
+    problem: <p>The older sensor, MODIS, sees in 1 km pixels. The newer one, VIIRS, sees in 375 m pixels and picks up smaller, cooler fires. Over the same five days in California, one reported 2,293 detections and the other 14,978.</p>,
+    role: <p>I built this for NASA Space Apps in November 2026 with Krish Jani and Hemanth. I wrote the model that joins the two records, its tests, the hot-spot analysis and the archive service. Krish built the live view and the chat.</p>,
+    stages: [
+      { title: 'Observe', items: [['MODIS', 'Since 2000, 1 km pixels'], ['VIIRS', 'Since 2012, 375 m pixels']] },
+      { title: 'Count alike', items: [['Active cell-days', 'Was this 5.5 km square burning today?'], ['Gas-flare mask', 'Removes industrial heat']] },
+      { title: 'Harmonize', hot: true, items: [['Regional model', 'Predicts VIIRS from MODIS'], ['Held-out years', 'Tests the prediction']] },
+      { title: 'Explore', items: [['Calendar', 'One series, 2000 to now'], ['Hot spots', '38,272 map tiles']] },
+    ],
+    decisions: [
+      ['Count places and days', 'One fire can light up many small pixels. Counting whether a square burned that day brings the gap between sensors from 6.5 times to about 1.4.'],
+      ['Separate the small fires', 'The model has two parts: a steady background of small fires that only VIIRS sees, and larger fires that both see.'],
+      ['Predict whole years', 'Each test hides a full year. Hiding random days would leave the same fire on both sides of the test.'],
+      ['Leave gaps as gaps', 'A day without data is marked as missing. It isn’t recorded as a day without fire.'],
+    ],
+    challenge: <p>The Southwest kept failing its test, with errors of 23.3%. I looked for steady heat sources in the MODIS data and found none. That was the wrong sensor. Gas flares are exactly what VIIRS sees and MODIS doesn’t. Masking them brought the error down to 8.9%.</p>,
+    outcome: <Table caption="How the model changed" head={['Version', 'Model', 'What testing showed']} rows={[['1.0', 'One ratio per month', 'Busiest months 7% too high, quietest 9% too low'], ['1.1', 'Ratio that varies with activity', 'Still biased in 6 of 9 US regions'], ['1.2', 'Background, activity and flare mask', 'All 8 regions with enough data pass']]} />,
+    limits: <p>Hawaii has too few fires to fit the full model and keeps the simple ratio. The model describes detections from orbit, so it can’t say how much land burned.</p>,
+  },
+]
+
+export const cases = list.map((c) => ({ ...c, ...depth[c.slug] }))

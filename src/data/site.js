@@ -1,0 +1,132 @@
+// All personal facts live here. Change them once and every page follows.
+export const site = {
+  url: 'https://riddhixraina.github.io',
+  name: 'Riddhi Raina Prasad',
+  email: 'rrp4822@nyu.edu',
+  github: 'https://github.com/riddhixraina',
+  linkedin: 'https://www.linkedin.com/in/riddhiraina/',
+  youtube: 'https://www.youtube.com/@RiddhiPrasad-u1k',
+  blog: 'https://astro-rag.hashnode.dev',
+  x: 'https://x.com/riddhixraina',
+  resume: 'https://drive.google.com/file/d/1FVnNkZCK9PC3pZ11XxLfyZssqID_95DH/view',
+}
+// Every address here was opened and matched to Riddhi. Add a profile only after doing the same.
+export const socials = [
+  ['LinkedIn', site.linkedin, 'linkedin'],
+  ['GitHub', site.github, 'github'],
+  ['YouTube', site.youtube, 'youtube'],
+  ['Blog', site.blog, 'blog'],
+  ['X', site.x, 'x'],
+  ['Email', `mailto:${site.email}`, 'mail'],
+]
+const gh = (path) => `https://github.com/${path}`
+
+// Exactly eight. `key` names the screenshot in public/img (screen-<key>).
+export const wins = [
+  {
+    key: 'wound', name: 'Wound-care billing', results: ['1st place'], event: 'Pulse Foundry AI × ABI Frameworks', date: 'June 2026', tint: '#ff9f68',
+    text: 'Reads clinical notes from an API that refuses about 30% of requests, then gives billers decisions they can trace to a sentence.',
+    links: [['Case study', '/work/wound-care-billing/'], ['Code', gh('pulseNYC-Skywalkers/backend')]],
+  },
+  {
+    key: 'dolmen', name: 'Dolmen', results: ['1st place'], event: 'iMasons Sustainable Data Center Challenge', date: 'October 2026', tint: '#43c9b0',
+    text: 'Compares 3,109 US counties on power, water, climate and local opposition before anyone commits to a data center site. It’s now a company.',
+    links: [['Case study', '/work/dolmen/'], ['Live preview', 'https://trydolmen.pages.dev/']],
+  },
+  {
+    key: 'ally', name: 'Ally', results: ['1st place'], event: 'Cross-Campus Base44 Hackathon, NYU × The New School', date: 'April 2026', tint: '#ff7a6b',
+    text: 'Helps disabled students get across campus, keep up with class and ask for accommodations. It went on to Base44’s first accelerator.',
+    links: [['Case study', '/work/ally/'], ['Live app', 'https://ally-campus-care.base44.app/']],
+  },
+  {
+    key: 'docuflow', name: 'DocuFlow', results: ['2nd of 500+ teams'], event: 'AWS Global Financial AI Hackathon', date: 'November 2025', tint: '#ffc93c',
+    text: 'Checks invoices against the contracts behind them and marks each mismatch on the PDF.',
+    links: [['Case study', '/work/docuflow/'], ['Demo video', 'https://www.youtube.com/watch?v=VeF_WH0lBcg']],
+  },
+  {
+    key: 'pod', name: 'Pod', results: ['2nd place'], event: 'Bilt Hackathon', date: 'December 2026', tint: '#ffc93c',
+    text: 'Lets neighbors in one building pool their grocery carts to reach the delivery minimum. AI agents can fill the cart, but none of them can spend money.',
+    links: [['Case study', '/work/pod/'], ['Live demo', 'https://pod-building-carts.netlify.app']],
+  },
+  {
+    key: 'specter', name: 'SpecterRossAI', results: ['2nd place', 'Best Use of Databricks'], event: 'NYU Startup Week', date: 'February 2026', tint: '#bda9ff',
+    text: 'A courtroom you practice in out loud. You argue against an AI opponent that has read the case file and can be interrupted.',
+    links: [['Case study', '/work/specterross/'], ['Article', 'https://astro-rag.hashnode.dev/specterrossai'], ['Demo video', 'https://youtu.be/Bz1KjvinjrA'], ['Code', gh('SpecterRossAI')]],
+  },
+  {
+    key: 'astro', name: 'Astro-RAG', results: ['Best Use of Cloudflare'], event: 'NASA Space Apps, New York', date: 'October 2025', tint: '#ff9f68',
+    text: 'Answers questions from space-biology papers, with citations. When the papers don’t cover a question, it says so.',
+    links: [['Case study', '/work/astro-rag/'], ['Article', 'https://astro-rag.hashnode.dev/astro-rag-a-space-biology-knowledge-engine'], ['Demo video', 'https://youtu.be/WYewpQNFzAk'], ['Code', gh('skywalkers77/cf_ai_astro-rag')]],
+  },
+  {
+    key: 'transit', name: 'NYC Transit Hub', results: ['Best Project'], event: 'NYU LeetCode Bootcamp, voted by industry judges', date: 'May 2026', tint: '#bda9ff',
+    text: 'Brings 13 live MTA feeds into one place: arrivals, alerts and elevator outages for 1,488 stops, plus a trip planner.',
+    links: [['Live app', 'https://nyc-transit-hub-1-5zwl.onrender.com'], ['Code', gh('riddhixraina/nyc-transit-hub')]],
+  },
+]
+
+export const moreWork = [
+  { name: 'Wildfire record', kind: 'NASA Space Apps 2026', text: 'Two generations of satellites, made into one continuous history of fire.', href: '/work/wildfire/' },
+  { name: 'DocuFlow', kind: 'Audit software', text: 'Invoices checked line by line against contracts.', href: '/work/docuflow/' },
+  { name: 'SpecterRossAI', kind: 'Voice agents', text: 'A courtroom you can practice in out loud.', href: '/work/specterross/' },
+  { name: 'Astro-RAG', kind: 'Retrieval', text: 'Cited answers from space-biology papers.', href: '/work/astro-rag/' },
+  { name: 'Quantized LLMs on vLLM', kind: 'Model serving', text: 'Where 4-bit weights stop being faster.', href: '/work/llm-quantization/' },
+  { name: 'Edge cache simulator', kind: 'Distributed systems', text: 'What happens when one of eight servers dies.', href: '/work/edge-cache/' },
+  { name: 'SEC filings agent', kind: 'AI agents', text: 'Answers from annual reports, with page numbers.', href: '/work/sec-filings-agent/' },
+  { name: 'KernelTune', kind: 'AWS Trainium2', text: 'Two language models tune a chip kernel. Near-optimal runs rose from 3 in 30 to 29 in 30.', href: gh('yatharthMogra/aws-trainium') },
+  { name: 'LiveVid', kind: 'AWS Trainium2', text: 'A team port of live video generation, made 6.8 times faster to reach 38.4 frames a second.', href: gh('KrishJani/Live-Streaming-Video-Diffusion-on-Trainium2') },
+  { name: 'Keepsake', kind: 'iPhone app', text: 'Private photo search that runs on the phone. Built with Claude Code.', href: gh('riddhixraina/keepsake-ios') },
+  { name: 'EchoGuard', kind: '4th place, Columbia AI for Good', text: 'Listens for scam calls and texts the family.', href: gh('KrishJani/EchoGuard') },
+  { name: 'PersonaSphere', kind: 'Edge computing', text: 'AI personas that remember each other, on Cloudflare.', href: gh('riddhixraina/cf-ai-personasphere') },
+]
+
+// start and end are decimal years, drawn to scale.
+export const timeline = [
+  { label: 'Optum', note: 'Software Engineer, then Senior', start: 2022.42, end: 2025.67, kind: 'work' },
+  { label: 'NYU', note: 'MS in Computer Science', start: 2025.63, end: 2027, kind: 'study' },
+  { label: 'Lean LaunchPad', note: 'Teaching assistant', start: 2026, end: 2026.42, kind: 'teach' },
+  { label: 'Energy research', note: 'NYU with National Grid', start: 2026.25, end: 2026.98, kind: 'work' },
+  { label: 'Ally', note: 'CTO', start: 2026.25, end: 2027, kind: 'found' },
+  { label: 'ieSoSC', note: 'Instructor', start: 2026.51, end: 2026.6, kind: 'teach' },
+  { label: 'Dolmen', note: 'Co-founder', start: 2026.75, end: 2027, kind: 'found' },
+  { label: 'SWE at NYU', note: 'Mentor', start: 2026.84, end: 2027, kind: 'teach' },
+]
+
+export const writing = [
+  { key: 'docuflow', title: 'Building Invoice-to-Contract Compliance with LandingAI ADE', where: 'LandingAI developer guide', date: 'July 2026', text: 'How to pull line items out of invoices and contracts, compare them, and point to the exact place on the page where they disagree.', href: 'https://landing.ai/developers/invoice-contract-compliance-landing-ai-ade' },
+  { key: 'specter', title: 'The Courtroom, Reimagined', where: 'Hashnode', date: 'March 2026', text: 'Designing SpecterRossAI: streaming speech, handling interruptions, and keeping a case file in the model’s head.', href: 'https://astro-rag.hashnode.dev/specterrossai' },
+  { key: 'astro', title: 'Astro RAG: A Space Biology Knowledge Engine', where: 'Hashnode', date: 'November 2025', text: 'Building a retrieval pipeline over research papers in 24 hours, from PDF to cited answer.', href: 'https://astro-rag.hashnode.dev/astro-rag-a-space-biology-knowledge-engine' },
+]
+
+export const education = [
+  { school: 'New York University', degree: 'MS, Computer Science', dates: 'August 2025 to May 2027', grade: '3.85', of: 'GPA out of 4.0', note: 'Merit Scholarship. Society of Women Engineers, Tandon Consulting Club, Poly Programming Club and the Graduate Indian Students Association.' },
+  { school: 'Vellore Institute of Technology', degree: 'BTech, Electronics and Communication Engineering', dates: 'June 2018 to May 2022', grade: '8.93', of: 'CGPA out of 10', note: 'Coordinated the Ramanujan Versatile Math Quest at VIT Culturals in 2019.' },
+]
+
+export const expertise = [
+  { area: 'AI agents and retrieval', text: 'Tool-calling agents, retrieval over documents, and the checks around both.', tools: 'Claude on Bedrock, Gemini, LangGraph, pgvector, ChromaDB, Databricks', proof: [['PrepPilot', '/work/preppilot/'], ['SEC filings agent', '/work/sec-filings-agent/']] },
+  { area: 'GPU kernels and model serving', text: 'Writing kernels against the memory limit, and measuring what serving choices cost.', tools: 'PyTorch, Triton, CUDA C++, vLLM, NKI', proof: [['Triton kernels', '/work/triton-kernels/'], ['Quantization', '/work/llm-quantization/']] },
+  { area: 'Backend and cloud', text: 'Services that carry real traffic, with retries, queues and an audit trail.', tools: 'Python, C#, TypeScript, FastAPI, .NET Core, gRPC, Redis, PostgreSQL, AWS, Azure', proof: [['Billing pipeline', '/work/wound-care-billing/'], ['Edge cache', '/work/edge-cache/']] },
+  { area: 'Product and interface', text: 'The part people touch: web apps, maps and iPhone apps.', tools: 'React, Next.js, Mapbox, Swift, Playwright', proof: [['Pod', '/work/pod/'], ['Dolmen', '/work/dolmen/']] },
+]
+
+// Optum awards. Images are the front pages of the certificates.
+export const awards = [
+  ['2025-04', 'Performance', 'April 2025', 'A proof of concept for modernizing Rate Manager'],
+  ['2025-02', 'Innovation', 'February 2025', 'A team talk on ways to use Copilot'],
+  ['2025-01', 'Innovation', 'January 2025', 'Presenting at the Copilot session'],
+  ['2024-08', 'Collaboration', 'August 2024', 'Organizing the Collaboration Week social event'],
+  ['2024-06', 'Performance', 'June 2024', 'Regression testing and fixing defects'],
+  ['2023-12', 'Innovation', 'December 2023', 'Presenting a dashboard for background processes'],
+  ['2023-08', 'Innovation', 'August 2023', 'An invention disclosure on pharmacy and drug use'],
+  ['2023-10', 'Fifth place', 'October 2023', 'Optum’s technology and data hackathon, with Team SkyWalkers'],
+]
+
+export const certifications = [
+  ['Azure Administrator Associate', 'Microsoft, 2023'],
+  ['Azure Fundamentals', 'Microsoft, 2022'],
+  ['Technology Associate, Python', 'Microsoft, 2020'],
+  ['AWS Cloud Technical Essentials', 'Amazon Web Services, 2021'],
+  ['Cybersecurity Compliance Framework', 'IBM, 2021'],
+  ['Security Analyst, level 7', 'NASSCOM, 2021'],
+]
