@@ -127,7 +127,7 @@ export default function Home() {
             <div>
               <p className="tag">1st place, Pulse Foundry</p>
               <h2>Wound-care billing</h2>
-              <p className="lead">The records API refused about 30% of our requests. We finished with every record.</p>
+              <p className="lead">The records API refused about 30% of my requests. I finished with every record.</p>
               <p>A language model reads the clinical notes, but it never decides what gets billed. Each fact has to point to a sentence in the note.</p>
               <Tech of={tech['wound-care-billing']} />
               <Links items={[['Read the case study', '/work/wound-care-billing/']]} />

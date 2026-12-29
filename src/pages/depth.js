@@ -123,7 +123,7 @@ export const depth = {
   'wound-care-billing': {
     journey: [
       ['Get everything first', 'The first milestone did nothing clever. It fetched every record and saved the raw bytes.'],
-      ['Meet the real data', 'The live API didn’t match its examples. We changed the parser and reran it on what we’d already saved.'],
+      ['Meet the real data', 'The live API didn’t match its examples. I changed the parser and reran it on what I’d already saved.'],
       ['Read in tiers', 'Structured answers are parsed directly. A language model only reads what’s left as free text.'],
       ['Hand over the rules', 'Billing rules moved into a file a biller can edit and export to Excel.'],
     ],
@@ -142,7 +142,7 @@ export const depth = {
       ['Editable rules', 'Turn facts into a decision', 'Coverage rules change more often than code should'],
     ],
     trade: [['Retry immediately and give up after a few tries', 'A full run takes minutes when it could take seconds'], ['Trust the model’s confidence score', 'Some true facts are dropped because the wording differs'], ['Ask the model whether to bill', 'Someone has to maintain the rules']],
-    arch: { Fig: WoundDiagram, caption: 'Redrawn from our hackathon plan, and updated to match what we built.' },
+    arch: { Fig: WoundDiagram, caption: 'Redrawn from the hackathon plan, and updated to match what I built.' },
     extra: 'I ran the pipeline again in December 2026 against its bundled test server. It completed all 1,203 calls through 490 refusals and 38 simulated failures, and gave the same 67, 203 and 30.',
   },
   'triton-kernels': {
