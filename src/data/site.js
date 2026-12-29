@@ -45,7 +45,7 @@ export const wins = [
   {
     key: 'docuflow', name: 'DocuFlow', results: ['2nd of 500+ teams'], event: 'AWS Global Financial AI Hackathon', date: 'November 2025', tint: '#ffc93c',
     text: 'Checks invoices against the contracts behind them and marks each mismatch on the PDF.',
-    links: [['Case study', '/work/docuflow/'], ['Demo video', 'https://www.youtube.com/watch?v=VeF_WH0lBcg']],
+    links: [['Case study', '/work/docuflow/'], ['Demo video', 'https://www.youtube.com/watch?v=YDsY8cSbjls']],
   },
   {
     key: 'pod', name: 'Pod', results: ['2nd place'], event: 'Bilt Hackathon', date: 'December 2026', tint: '#ffc93c',

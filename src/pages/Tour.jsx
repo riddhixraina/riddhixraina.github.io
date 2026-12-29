@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Icon from '../components/Icons'
 import { Links, Socials } from '../components/Layout'
 import { useLightbox } from '../components/useLightbox'
-import { endRide, leaveAt } from '../ride'
+import { asked, endRide, leaveAt } from '../ride'
 import Tech, { TechIcons } from '../components/Tech'
 import { tech } from '../data/tech'
 import { awards, awardPictures, certifications, education, expertise, led, moreWork, site, wins, writing } from '../data/site'
@@ -154,7 +154,7 @@ export default function Tour() {
   }, [now, state])
   const leaving = (e) => {
     const href = e.target.closest('a')?.getAttribute('href')
-    if (href === '/') endRide(); else if (/^\/(work\/|#)/.test(href ?? '')) leaveAt(cards[now].id, cards[now].short ?? cards[now].h)
+    if (href === '/') { endRide(); asked() } else if (/^\/(work\/|#)/.test(href ?? '')) leaveAt(cards[now].id, cards[now].short ?? cards[now].h)
   }
 
   const pick = (m) => { setMode(m); city.current?.mode(m) }

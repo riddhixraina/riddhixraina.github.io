@@ -163,7 +163,7 @@ const list = [
     description: 'DocuFlow reads invoices and contracts, flags where they disagree and marks the spot on the PDF. It placed 2nd of 500+ teams at an AWS hackathon in 2025.',
     lead: 'An auditor’s day is spent holding an invoice next to a contract and looking for the difference. DocuFlow does the looking and shows its evidence.',
     facts: [['My role', 'Team lead. I built the interface and wrote the architecture docs.'], ['Result', '2nd of 500+ teams, AWS Global Financial AI Hackathon 2025'], ['Built with', tech['docuflow']]],
-    links: [['Demo video', 'https://www.youtube.com/watch?v=VeF_WH0lBcg'], ['Code', gh('aws-financial-ai-hack-skywalkers77')], ['My guide on LandingAI', 'https://landing.ai/developers/invoice-contract-compliance-landing-ai-ade']],
+    links: [['Demo video', 'https://www.youtube.com/watch?v=YDsY8cSbjls'], ['Code', gh('aws-financial-ai-hack-skywalkers77')], ['My guide on LandingAI', 'https://landing.ai/developers/invoice-contract-compliance-landing-ai-ade']],
     Fig: MatchFigure,
     problem: <p>Invoices and contracts are PDFs that don’t refer to each other. Checking one against the other is slow, so many are never checked, and overcharges go unnoticed.</p>,
     role: <p>I led the four-person team: Yatharth Mogra, Hemanth Marupudi, Krish Jani and me. I built the interface, from uploads and document tables to the reports and PDF view. Yatharth and Hemanth wrote most of the server. Afterwards I wrote a developer guide for LandingAI on the invoice-to-contract check, so others can build it too.</p>,
