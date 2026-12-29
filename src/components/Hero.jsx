@@ -12,6 +12,7 @@ export default function Hero() {
           <p>MS in Computer Science at NYU. Before that, Senior Software Engineer at Optum.</p>
           <div className="actions">
             <a className="button gold" href={site.resume}><Icon name="file" />View résumé</a>
+            <a className="button ghost" href="/3d/"><Icon name="cube" />Explore in 3D</a>
             <a className="button ghost" href="#work">See my work</a>
           </div>
           <Socials />

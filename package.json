@@ -8,6 +8,8 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/prerender.mjs",
     "review": "VITE_PENDING=1 OUT=dist-review npm run build && cp -R pending dist-review/pending",
     "resume": "sh scripts/resume.sh",
+    "og": "vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/og.mjs",
+    "check": "node scripts/seo-check.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

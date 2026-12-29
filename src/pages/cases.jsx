@@ -28,7 +28,7 @@ function Table({ caption, head, rows }) {
 const list = [
   {
     slug: 'dolmen', theme: 'teal', shot: 'dolmen', name: 'Dolmen',
-    title: 'Dolmen: Where Data Centers Belong | Riddhi Raina Prasad',
+    title: 'Dolmen: Data Center Site Selection | Riddhi Raina Prasad',
     description: 'Dolmen compares 3,109 US counties on power, water, climate and local opposition, so developers learn early whether a data center fits a place, and why.',
     lead: 'A company I co-founded to answer one question before the money is spent: where should a data center go, and will the people who live there accept it?',
     facts: [['My role', 'Co-founder. I built the scoring model and the community pipeline.'], ['Result', '1st place, iMasons Sustainable Data Center Challenge. Accepted into the iMasons Accelerator.'], ['Built with', 'Python, FastAPI, React, Mapbox, Gemini']],
@@ -105,7 +105,7 @@ const list = [
   },
   {
     slug: 'preppilot', theme: 'night', shot: 'preppilot', name: 'PrepPilot',
-    title: 'PrepPilot: An Interviewer That Won’t Leak | Riddhi Prasad',
+    title: 'PrepPilot: An AI Mock Coding Interviewer | Riddhi Prasad',
     description: 'PrepPilot is an AI mock interviewer that helps without giving the answer away. In 30 red-team attacks on the live system, none leaked the solution at all.',
     lead: 'A good interviewer can see your code, notice you’re stuck, and help without telling you the answer. Language models are bad at that last part.',
     facts: [['My role', 'Interviewer agent, hints, leak prevention and voice. I split the work and directed the team.'], ['Result', '0 of 30 attacks leaked the solution'], ['Built with', 'Claude on Amazon Bedrock, Lambda, DynamoDB']],
@@ -131,7 +131,7 @@ const list = [
   },
   {
     slug: 'docuflow', theme: 'gold', shot: 'docuflow', name: 'DocuFlow',
-    title: 'DocuFlow: Invoices Checked Against Contracts | R. Prasad',
+    title: 'DocuFlow: AI Invoice and Contract Checks | Riddhi Prasad',
     description: 'DocuFlow reads invoices and contracts, flags where they disagree and marks the spot on the PDF. It placed 2nd of 500+ teams at an AWS hackathon in 2025.',
     lead: 'An auditor’s day is spent holding an invoice next to a contract and looking for the difference. DocuFlow does the looking and shows its evidence.',
     facts: [['My role', 'Team lead. I built the interface and wrote the architecture docs.'], ['Result', '2nd of 500+ teams, AWS Global Financial AI Hackathon 2025'], ['Built with', 'FastAPI, AWS Lambda, pgvector, Gemini, LandingAI']],
@@ -206,7 +206,7 @@ const list = [
   },
   {
     slug: 'llm-quantization', theme: 'lilac', name: 'When a smaller model stops being faster',
-    title: 'LLM Quantization on vLLM, Benchmarked | Riddhi Prasad',
+    title: 'vLLM Quantization Benchmark: AWQ, GPTQ | Riddhi Prasad',
     description: 'Qwen2.5-7B measured on vLLM at 16, 8 and 4 bits. 4-bit is 2.2 times faster for one user, but slower than 16-bit with big batches and long prompts.',
     lead: 'Quantization stores a model’s weights in fewer bits. I measured what that does to speed, first response and quality, and where the benefit runs out.',
     facts: [['My role', 'Solo project'], ['Result', '4-bit is 2.2 times faster for one request and no faster for 64'], ['Built with', 'vLLM, Qwen2.5-7B, NVIDIA A100']],
@@ -230,7 +230,7 @@ const list = [
   },
   {
     slug: 'edge-cache', theme: 'teal', name: 'What happens when a cache server dies',
-    title: 'Edge Cache Simulator, Hashing and Eviction | Riddhi Prasad',
+    title: 'CDN Cache Simulator: Consistent Hashing | Riddhi Prasad',
     description: 'A CDN cache simulator that compares LRU, LFU and TTL eviction, and shows why losing one of eight servers moves 12.8% of files instead of 87.9%.',
     lead: 'Content networks keep copies of files close to readers. This simulator replays 100,000 requests to find which design choices keep the most traffic away from the origin.',
     facts: [['My role', 'Solo project'], ['Result', 'Losing a server moves 12.8% of files, not 87.9%'], ['Built with', 'Python, Streamlit, 88 tests']],
@@ -254,8 +254,8 @@ const list = [
     limits: <p>The traffic is synthetic and popularity never changes, which favors LFU. Real caches would hold on to last week’s news, so production systems blend policies. Read these numbers as comparisons between designs.</p>,
   },
   {
-    slug: 'sec-filings-agent', theme: 'apricot', name: 'Answers from annual reports, with page numbers',
-    title: 'An SEC Filings Agent That Cites Its Pages | Riddhi Prasad',
+    slug: 'sec-filings-agent', theme: 'apricot', share: 'An AI agent for 15 annual reports, using SQL and text search', name: 'Answers from annual reports, with page numbers',
+    title: 'SEC Filings AI Agent With Page Citations | Riddhi Prasad',
     description: 'A Gemini agent that answers questions about 15 annual reports by choosing between SQL and text search, citing the printed page behind every figure.',
     lead: 'Language models are fluent about company finances and often wrong about the figures. This agent has to look up every number and show where it came from.',
     facts: [['My role', 'Solo project'], ['Data', '15 annual reports, 1,897 pages, 5 companies'], ['Built with', 'Gemini, DuckDB, ChromaDB']],
@@ -280,7 +280,7 @@ const list = [
   },
   {
     slug: 'specterross', theme: 'lilac', shot: 'specter', name: 'SpecterRossAI',
-    title: 'SpecterRossAI: A Courtroom You Argue In | Riddhi Prasad',
+    title: 'SpecterRossAI: AI Mock Trial Practice | Riddhi Prasad',
     description: 'SpecterRossAI is a voice courtroom for practicing trials against an AI opponent that has read your case. It won 2nd place and Best Use of Databricks in 2026.',
     lead: 'Trial lawyers learn by arguing out loud, and practice partners are hard to find. SpecterRossAI is an opponent who has read the case file and can be interrupted.',
     facts: [['My role', 'Interface, live audio connection and transcripts'], ['Result', '2nd place and Best Use of Databricks, NYU Startup Week, February 2026'], ['Built with', 'ElevenLabs, Databricks, AWS Lambda, Gemini, React']],
@@ -350,6 +350,31 @@ const list = [
     outcome: <Table caption="How the model changed" head={['Version', 'Model', 'What testing showed']} rows={[['1.0', 'One ratio per month', 'Busiest months 7% too high, quietest 9% too low'], ['1.1', 'Ratio that varies with activity', 'Still biased in 6 of 9 US regions'], ['1.2', 'Background, activity and flare mask', 'All 8 regions with enough data pass']]} />,
     limits: <p>Hawaii has too few fires to fit the full model and keeps the simple ratio. The model describes detections from orbit, so it can’t say how much land burned.</p>,
   },
+  {
+    slug: 'nyc-transit-hub', theme: 'lilac', shot: 'transit', name: 'NYC Transit Hub',
+    title: 'NYC Transit Hub: Live MTA Subway Data | Riddhi Prasad',
+    description: 'NYC Transit Hub joins live MTA train times, service alerts and elevator outages for 1,488 stops, with a trip planner that steers around trouble. Best Project.',
+    lead: 'Train times, service alerts and broken elevators come from different MTA sources. This puts them on one screen and plans a trip that takes them into account.',
+    facts: [['My role', 'The backend, trip planner, accessibility guide and chat, with a teammate on the interface'], ['Result', 'Best Project, NYU LeetCode Bootcamp, voted by industry judges'], ['Built with', 'Python, Flask, SQLite, React, TypeScript, Gemini, Docker']],
+    links: [['Live app', 'https://nyc-transit-hub-1-5zwl.onrender.com'], ['Code', gh('riddhixraina/nyc-transit-hub')]],
+    problem: <p>The MTA publishes subway arrivals as nine separate live feeds in a binary format, alerts as another, and elevators as an open dataset. A rider who needs an elevator has to check all three before leaving. A person building an app has to decode all three first.</p>,
+    role: <p>I built the backend: the feed readers, the database, the scheduler and the API. A teammate made the first commit of the interface. I then added the trip planner, the accessibility guide, seven languages, the chat and the deployment.</p>,
+    stages: [
+      { title: 'MTA sources', items: [['Nine train feeds', 'Every 30 seconds'], ['Alerts feed', 'Every minute'], ['Elevator inventory', 'Every 5 minutes']] },
+      { title: 'Keep', items: [['Scheduler', 'Fetches and decodes'], ['SQLite', 'The latest copy of everything']] },
+      { title: 'Serve', items: [['Flask API', 'Reads only the local copy'], ['Gemini chat', 'Answers from the same data']] },
+      { title: 'Use', hot: true, items: [['Arrivals and alerts', '1,488 stops'], ['Trip planner', 'Runs in the browser'], ['Accessibility', 'Elevators out of service']] },
+    ],
+    decisions: [
+      ['Never call the MTA while someone waits', 'A background job refreshes the data. Every page reads a local copy, so a slow feed makes the data older but doesn’t make the page slower.'],
+      ['Make a stop and a line one place', 'In the planner’s map, Times Square on the 1 and Times Square on the Q are two points joined by a transfer. That way a change of trains has a cost: 30 seconds in one station, two minutes between connected ones.'],
+      ['Make trouble cost time', 'Riding a line with an active alert counts as 1.6 times as long. The planner avoids it when there’s a good alternative and still uses it when there isn’t.'],
+      ['Give the chat only what we know', 'The question’s lines and stations are looked up first, and Gemini is told to answer from those rows or say it can’t.'],
+    ],
+    challenge: <p>Partway through, the state retired both elevator datasets the app was built on. I rebuilt equipment and outages from a single asset inventory, reading each machine’s status text to work out which ones are down. That dataset has no expected return date, so the app doesn’t show one.</p>,
+    outcome: <p>It won Best Project at the NYU LeetCode Bootcamp, voted by industry judges, and it’s still running.</p>,
+    limits: <p>If one train feed fails, its lines disappear until the next refresh 30 seconds later, where keeping the older times would be better. Trip times come from the timetable, not live delays. The free server also sleeps, so the first visit can take a minute or two.</p>,
+  },
 ]
 
-export const cases = list.map((c) => ({ ...c, ...depth[c.slug] }))
+export const cases = list.map((c) => ({ updated: '2026-12-28', published: '2026-12-28', ...c, ...depth[c.slug] }))

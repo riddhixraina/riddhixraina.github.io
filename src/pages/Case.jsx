@@ -4,7 +4,16 @@ import { useLightbox } from '../components/useLightbox'
 import Shot from '../components/Shot'
 import { photosFor } from '../data/photos'
 import Pipeline from '../figures/Pipeline'
+import { site } from '../data/site'
 import { cases } from './cases'
+
+// Two other case studies on a neighboring subject
+const related = {
+  dolmen: ['wildfire', 'ally'], ally: ['nyc-transit-hub', 'preppilot'], pod: ['preppilot', 'ally'], preppilot: ['specterross', 'pod'],
+  docuflow: ['sec-filings-agent', 'wound-care-billing'], 'wound-care-billing': ['docuflow', 'edge-cache'], 'triton-kernels': ['llm-quantization', 'edge-cache'], 'llm-quantization': ['triton-kernels', 'edge-cache'],
+  'edge-cache': ['llm-quantization', 'nyc-transit-hub'], 'sec-filings-agent': ['astro-rag', 'docuflow'], specterross: ['preppilot', 'astro-rag'], 'astro-rag': ['sec-filings-agent', 'specterross'],
+  wildfire: ['dolmen', 'astro-rag'], 'nyc-transit-hub': ['ally', 'edge-cache'],
+}
 
 export default function Case({ item: c }) {
   const next = cases[(cases.indexOf(c) + 1) % cases.length]
@@ -72,6 +81,11 @@ export default function Case({ item: c }) {
       </section>
       <div className="wrap rows">{after.map(([h, body]) => <section key={h}><h2>{h}</h2><div className="prose">{body}</div></section>)}</div>
       <Photos page={c.slug} />
+      <aside className="wrap related" aria-labelledby="related">
+        <h2 id="related">Related work</h2>
+        <ul>{related[c.slug].map((s) => cases.find((x) => x.slug === s)).map((r) => <li key={r.slug}><a href={`/work/${r.slug}/`}><b>{r.name}</b><span>{r.description}</span></a></li>)}</ul>
+        <p className="cite">To cite this page: Riddhi Raina Prasad, “{c.name.replace(/\?$/, '')}{c.name.endsWith('?') ? '?' : ','}” {c.published.slice(0, 4)}. {site.url}/work/{c.slug}/</p>
+      </aside>
       <nav className="case-next" aria-label="Next case study">
         <a className="wrap" href={`/work/${next.slug}/`}><span>Next</span><b>{next.name}</b><Icon name="next" size={36} /></a>
       </nav>

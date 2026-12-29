@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { site, socials } from '../data/site'
+import Consent from './Consent'
 import Icon from './Icons'
 
 export function Links({ items }) {
@@ -68,8 +69,10 @@ export default function Layout({ children }) {
             <li><a className="button ghost" href={site.resume}><Icon name="file" />View résumé</a></li>
           </ul>
           <Socials />
+          {site.analytics && <button type="button" className="text-button" onClick={() => dispatchEvent(new Event('analytics-choice'))}>Analytics choice</button>}
         </div>
       </footer>
+      <Consent />
     </>
   )
 }

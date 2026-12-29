@@ -3,7 +3,8 @@ import Wins from '../components/Wins'
 import { Links } from '../components/Layout'
 import { useLightbox } from '../components/useLightbox'
 import Shot from '../components/Shot'
-import { awards, certifications, education, expertise, moreWork, timeline, writing } from '../data/site'
+import TourPrompt from '../components/TourPrompt'
+import { awardPictures, awards, certifications, community, education, expertise, led, moreWork, timeline, writing } from '../data/site'
 import CountyMap from '../figures/CountyMap'
 import KernelFigure from '../figures/KernelFigure'
 import LeakFigure from '../figures/LeakFigure'
@@ -11,8 +12,6 @@ import Pipeline from '../figures/Pipeline'
 import RequestsFigure from '../figures/RequestsFigure'
 import RouteFigure from '../figures/RouteFigure'
 import { Photos } from './Case'
-
-const awardPictures = awards.map(([key, kind, date, why]) => ({ src: `/img/award-${key}-1400.webp`, w: 1400, h: 1000, title: `${kind}, ${date}`, text: why, alt: `${kind} certificate from Optum, ${date}` }))
 
 const YEARS = [2022, 2023, 2024, 2025, 2026]
 const pct = (y) => `${((y - 2022) / 5) * 100}%`
@@ -42,31 +41,13 @@ function People({ groups, r = 7 }) {
   return <svg className="people" viewBox={`0 0 ${x - 16} ${rows * 20}`} width={x - 16} height={rows * 20} aria-hidden="true">{dots}</svg>
 }
 
-const led = [
-  { people: [38], title: '38 high school students', role: 'Instructor, ieSoSC at NYU', when: 'July to August 2026', text: 'Co-taught a five-week summer program covering engineering, entrepreneurship and the science of smart cities, and made my own lesson graphics for circuits and energy.' },
-  { people: [5, 5, 5], title: 'Three founder teams', role: 'Teaching assistant, Lean LaunchPad at NYU Courant', when: 'January to May 2026', text: 'Reviewed architectures and advised about 15 engineers on what to change before their products had to scale.' },
-  { people: Array(8).fill(1), big: true, title: 'Eight engineering teams', role: 'Release workflow lead, Optum', when: '2022 to 2025', text: 'Got teams in several countries onto one shared release workflow. Pull request reviews went from days to minutes.' },
-  { people: [2], big: true, title: 'Two undergraduate engineers', role: 'Mentor, Society of Women Engineers at NYU', when: 'since November 2026', text: 'Paired with two mentees through the SWEsters program, to help them find their way into engineering.' },
-  { people: [4], big: true, title: 'A team of four', role: 'Team lead, DocuFlow', when: 'November 2025', text: 'Led the team through submission and the live finals in New York, and built the interface. We finished second of more than 500 teams.' },
-  { people: [4], big: true, title: 'Another team of four', role: 'Team lead, PrepPilot', when: 'Fall 2026', text: 'Split a cloud system into four parts that could be built at once, agreed the contracts between them first, and directed the work to a finished product.' },
-]
-const community = [
-  ['Nov 2026', 'Attended WE26, the Society of Women Engineers conference in Boston'],
-  ['2026', 'Presented “Sweet Home” to hotel leadership in the Marriott Marquis Industry Challenge'],
-  ['2026', 'Member of Rewriting the Code, a community for women in technology'],
-  ['2026', 'Logistics and marketing for the Graduate Indian Students Association at NYU'],
-  ['2025 to 2026', 'Built with Team Skywalkers at more than eight hackathons'],
-  ['2022 to 2025', 'Reviewed 80+ pull requests at Optum and onboarded new engineers through knowledge-transfer sessions'],
-  ['2024', 'Organized the social event for Optum’s Insight Collaboration Week'],
-  ['2022', 'Third place at Optum’s global hackathon'],
-  ['2019', 'Coordinated the Ramanujan Versatile Math Quest at VIT'],
-]
 
 export default function Home() {
   const [openAward, awardBox] = useLightbox(awardPictures)
   return (
     <>
       <Hero />
+      <TourPrompt />
       <Wins />
 
       <section className="ventures" id="ventures">

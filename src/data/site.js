@@ -8,6 +8,9 @@ export const site = {
   youtube: 'https://www.youtube.com/@RiddhiPrasad-u1k',
   blog: 'https://astro-rag.hashnode.dev',
   x: 'https://x.com/riddhixraina',
+  // Both come from Google and are public. Empty means off: no tag, no script, no question.
+  verification: '', // Search Console, HTML tag method: the content value
+  analytics: '', // GA4 measurement ID, G-XXXXXXXXXX
   resume: 'https://drive.google.com/file/d/1FVnNkZCK9PC3pZ11XxLfyZssqID_95DH/view',
 }
 // Every address here was opened and matched to Riddhi. Add a profile only after doing the same.
@@ -60,8 +63,8 @@ export const wins = [
   },
   {
     key: 'transit', name: 'NYC Transit Hub', results: ['Best Project'], event: 'NYU LeetCode Bootcamp, voted by industry judges', date: 'May 2026', tint: '#bda9ff',
-    text: 'Brings 13 live MTA feeds into one place: arrivals, alerts and elevator outages for 1,488 stops, plus a trip planner.',
-    links: [['Live app', 'https://nyc-transit-hub-1-5zwl.onrender.com'], ['Code', gh('riddhixraina/nyc-transit-hub')]],
+    text: 'Brings live MTA train times, service alerts and elevator outages into one place for 1,488 stops, plus a trip planner.',
+    links: [['Case study', '/work/nyc-transit-hub/'], ['Live app', 'https://nyc-transit-hub-1-5zwl.onrender.com'], ['Code', gh('riddhixraina/nyc-transit-hub')]],
   },
 ]
 
@@ -122,6 +125,8 @@ export const awards = [
   ['2023-10', 'Fifth place', 'October 2023', 'Optum’s technology and data hackathon, with Team SkyWalkers'],
 ]
 
+export const awardPictures = awards.map(([key, kind, date, why]) => ({ src: `/img/award-${key}-1400.webp`, w: 1400, h: 1000, title: `${kind}, ${date}`, text: why, alt: `${kind} certificate from Optum, ${date}` }))
+
 export const certifications = [
   ['Azure Administrator Associate', 'Microsoft, 2023'],
   ['Azure Fundamentals', 'Microsoft, 2022'],
@@ -129,4 +134,24 @@ export const certifications = [
   ['AWS Cloud Technical Essentials', 'Amazon Web Services, 2021'],
   ['Cybersecurity Compliance Framework', 'IBM, 2021'],
   ['Security Analyst, level 7', 'NASSCOM, 2021'],
+]
+
+export const led = [
+  { people: [38], title: '38 high school students', role: 'Instructor, ieSoSC at NYU', when: 'July to August 2026', text: 'Co-taught a five-week summer program covering engineering, entrepreneurship and the science of smart cities, and made my own lesson graphics for circuits and energy.' },
+  { people: [5, 5, 5], title: 'Three founder teams', role: 'Teaching assistant, Lean LaunchPad at NYU Courant', when: 'January to May 2026', text: 'Reviewed architectures and advised about 15 engineers on what to change before their products had to scale.' },
+  { people: Array(8).fill(1), big: true, title: 'Eight engineering teams', role: 'Release workflow lead, Optum', when: '2022 to 2025', text: 'Got teams in several countries onto one shared release workflow. Pull request reviews went from days to minutes.' },
+  { people: [2], big: true, title: 'Two undergraduate engineers', role: 'Mentor, Society of Women Engineers at NYU', when: 'since November 2026', text: 'Paired with two mentees through the SWEsters program, to help them find their way into engineering.' },
+  { people: [4], big: true, title: 'A team of four', role: 'Team lead, DocuFlow', when: 'November 2025', text: 'Led the team through submission and the live finals in New York, and built the interface. We finished second of more than 500 teams.' },
+  { people: [4], big: true, title: 'Another team of four', role: 'Team lead, PrepPilot', when: 'Fall 2026', text: 'Split a cloud system into four parts that could be built at once, agreed the contracts between them first, and directed the work to a finished product.' },
+]
+export const community = [
+  ['Nov 2026', 'Attended WE26, the Society of Women Engineers conference in Boston'],
+  ['2026', 'Presented “Sweet Home” to hotel leadership in the Marriott Marquis Industry Challenge'],
+  ['2026', 'Member of Rewriting the Code, a community for women in technology'],
+  ['2026', 'Logistics and marketing for the Graduate Indian Students Association at NYU'],
+  ['2025 to 2026', 'Built with Team Skywalkers at more than eight hackathons'],
+  ['2022 to 2025', 'Reviewed 80+ pull requests at Optum and onboarded new engineers through knowledge-transfer sessions'],
+  ['2024', 'Organized the social event for Optum’s Insight Collaboration Week'],
+  ['2022', 'Third place at Optum’s global hackathon'],
+  ['2019', 'Coordinated the Ramanujan Versatile Math Quest at VIT'],
 ]

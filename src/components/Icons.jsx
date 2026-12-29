@@ -13,6 +13,9 @@ const paths = {
   next: <path d="M4 12h16M14 6l6 6-6 6" />,
   copy: <><path d="M8.5 8.5h12v12h-12z" /><path d="M15.5 8.5v-5h-12v12h5" /></>,
   check: <path d="m4 12.5 5.5 5.5L20 7" />,
+  cube: <path strokeLinejoin="round" d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3zM4 7.3l8 4.6 8-4.6M12 11.9v9.3" />,
+  play: <path fill="currentColor" d="M7 4.5v15l12-7.5z" />,
+  pause: <path strokeWidth="3.500" d="M8.500 5v14M15.500 5v14" />,
   menu: <path d="M3 7h18M3 12h18M3 17h18" />,
 }
 
