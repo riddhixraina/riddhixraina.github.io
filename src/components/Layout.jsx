@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { site, socials } from '../data/site'
+import BackToRide from './BackToRide'
 import Consent from './Consent'
 import Icon from './Icons'
 
@@ -53,6 +54,7 @@ export default function Layout({ children }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
+      <BackToRide />
       <header className="bar">
         <a className="bar-name" href="/" aria-label="Riddhi Raina Prasad, home">Riddhi Raina Prasad</a>
         <nav className="bar-nav" aria-label="Main">{nav.map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>

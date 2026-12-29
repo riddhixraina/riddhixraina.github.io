@@ -510,3 +510,10 @@ html.touring { scroll-padding: 0; background: #130c33; scrollbar-width: none; } 
 .related li a { display: block; padding-block: 20px; border-top: 1px solid var(--line); text-decoration: none; } .related li b { display: block; font-size: 21px; line-height: 1.25; color: var(--link); } .related li a:hover b { text-decoration: underline; } .related li span { display: block; margin-top: 6px; color: var(--soft); }
 .cite { margin-top: 28px; color: var(--soft); font-size: 16px; overflow-wrap: anywhere; }
 .text-button { margin-top: 20px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* Return to the 3D tour from pages it links to */
+.to-ride { position: fixed; z-index: 24; left: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); display: flex; align-items: center; gap: 12px; min-height: 52px; max-width: calc(100vw - 28px); padding: 9px 24px 9px 18px; border-radius: 99px; background: var(--gold); color: #180f3d; font-weight: 700; line-height: 1.2; text-decoration: none; box-shadow: 0 0 0 1px rgb(24 15 61 / .2), 0 14px 34px -10px rgb(24 15 61 / .6); }
+.to-ride small { display: block; font-size: 15px; font-weight: 550; } .to-ride:hover span { text-decoration: underline; } .to-ride svg { flex: none; }
+.to-ride:focus-visible { outline: 3px solid #180f3d; outline-offset: 3px; }
+body:has(.to-ride) .contact { padding-bottom: 110px; }
+@media print { .to-ride { display: none; } }

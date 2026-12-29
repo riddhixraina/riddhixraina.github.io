@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Icon from '../components/Icons'
 import { Links, Socials } from '../components/Layout'
 import { useLightbox } from '../components/useLightbox'
+import { endRide, leaveAt } from '../ride'
 import { awards, awardPictures, certifications, education, expertise, led, moreWork, site, wins, writing } from '../data/site'
 import { Segmented } from '../figures/Controls'
 import { WIN_ORDER } from '../three/city/shots'
@@ -78,7 +79,7 @@ export default function Tour() {
     const click = (e) => {
       if (!city.current || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8 || inUi(e)) return
       const hit = city.current.pick(e.clientX, e.clientY)
-      if (hit?.href) location.href = hit.href; else if (hit) openRef.current(hit.award)(e)
+      if (hit?.href) { leaveAt(cards[goal].id, cards[goal].short ?? cards[goal].h); location.href = hit.href } else if (hit) openRef.current(hit.award)(e)
     }
     const keys = (e) => { if (e.target.closest('input, dialog') || e.metaKey || e.ctrlKey || e.altKey) return; const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (by) { e.preventDefault(); setAuto(false); jump.current(goal + by) } }
     const takeOver = () => { if (autoRef.current) setAuto(false) }
@@ -113,12 +114,23 @@ export default function Tour() {
     return () => clearTimeout(t)
   }, [auto, at, now])
 
+  // Keep the address on the current stop, so Back and refresh return to it
+  useEffect(() => {
+    if (state !== 'ready') return
+    const hash = now ? `#${cards[now].id}` : ''
+    if (location.hash !== hash) history.replaceState(history.state, '', location.pathname + location.search + hash)
+  }, [now, state])
+  const leaving = (e) => {
+    const href = e.target.closest('a')?.getAttribute('href')
+    if (href === '/') endRide(); else if (/^\/(work\/|#)/.test(href ?? '')) leaveAt(cards[now].id, cards[now].short ?? cards[now].h)
+  }
+
   const pick = (m) => { setMode(m); city.current?.mode(m) }
   const press = (i) => { setAuto(false); jump.current(i) }
   const chapter = chapters.findLast(([, i]) => i <= now)
   const label = (c) => <><b>{c.short ?? c.h}</b>{c.when && <span>{c.when.replace(/^([A-Z][a-z]{2})[a-z]+ /, '$1 ')}</span>}</>
   return (
-    <div className={`tour ${state}${moved ? ' moved' : ''}`}>
+    <div className={`tour ${state}${moved ? ' moved' : ''}`} onClickCapture={leaving}>
       <a className="skip" href="#hello">Skip to content</a>
       <canvas ref={canvas} aria-hidden="true" />
       <header className="t-top">
