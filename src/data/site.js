@@ -1,3 +1,4 @@
+import { tech } from './tech'
 // All personal facts live here. Change them once and every page follows.
 export const site = {
   url: 'https://riddhixraina.github.io',
@@ -69,18 +70,20 @@ export const wins = [
 ]
 
 export const moreWork = [
-  { name: 'Wildfire record', kind: 'NASA Space Apps 2026', text: 'Two generations of satellites, made into one continuous history of fire.', href: '/work/wildfire/' },
-  { name: 'DocuFlow', kind: 'Audit software', text: 'Invoices checked line by line against contracts.', href: '/work/docuflow/' },
-  { name: 'SpecterRossAI', kind: 'Voice agents', text: 'A courtroom you can practice in out loud.', href: '/work/specterross/' },
-  { name: 'Astro-RAG', kind: 'Retrieval', text: 'Cited answers from space-biology papers.', href: '/work/astro-rag/' },
-  { name: 'Quantized LLMs on vLLM', kind: 'Model serving', text: 'Where 4-bit weights stop being faster.', href: '/work/llm-quantization/' },
-  { name: 'Edge cache simulator', kind: 'Distributed systems', text: 'What happens when one of eight servers dies.', href: '/work/edge-cache/' },
-  { name: 'SEC filings agent', kind: 'AI agents', text: 'Answers from annual reports, with page numbers.', href: '/work/sec-filings-agent/' },
-  { name: 'KernelTune', kind: 'AWS Trainium2', text: 'Two language models tune a chip kernel. Near-optimal runs rose from 3 in 30 to 29 in 30.', href: gh('yatharthMogra/aws-trainium') },
-  { name: 'LiveVid', kind: 'AWS Trainium2', text: 'A team port of live video generation, made 6.8 times faster to reach 38.4 frames a second.', href: gh('KrishJani/Live-Streaming-Video-Diffusion-on-Trainium2') },
-  { name: 'Keepsake', kind: 'iPhone app', text: 'Private photo search that runs on the phone. Built with Claude Code.', href: gh('riddhixraina/keepsake-ios') },
-  { name: 'EchoGuard', kind: '4th place, Columbia AI for Good', text: 'Listens for scam calls and texts the family.', href: gh('KrishJani/EchoGuard') },
-  { name: 'PersonaSphere', kind: 'Edge computing', text: 'AI personas that remember each other, on Cloudflare.', href: gh('riddhixraina/cf-ai-personasphere') },
+  { name: 'Wildfire record', kind: 'NASA Space Apps 2026', text: 'Two generations of satellites, made into one continuous history of fire.', href: '/work/wildfire/', tech: tech['wildfire'] },
+  { name: 'DocuFlow', kind: 'Audit software', text: 'Invoices checked line by line against contracts.', href: '/work/docuflow/', tech: tech['docuflow'] },
+  { name: 'SpecterRossAI', kind: 'Voice agents', text: 'A courtroom you can practice in out loud.', href: '/work/specterross/', tech: tech['specterross'] },
+  { name: 'Astro-RAG', kind: 'Retrieval', text: 'Cited answers from space-biology papers.', href: '/work/astro-rag/', tech: tech['astro-rag'] },
+  { name: 'Quantized LLMs on vLLM', kind: 'Model serving', text: 'Where 4-bit weights stop being faster.', href: '/work/llm-quantization/', tech: tech['llm-quantization'] },
+  { name: 'Edge cache simulator', kind: 'Distributed systems', text: 'What happens when one of eight servers dies.', href: '/work/edge-cache/', tech: tech['edge-cache'] },
+  { name: 'SEC filings agent', kind: 'AI agents', text: 'Answers from annual reports, with page numbers.', href: '/work/sec-filings-agent/', tech: tech['sec-filings-agent'] },
+  { name: 'Dining Concierge bot', kind: 'Cloud computing, AWS', text: 'A serverless chatbot that takes your dinner plans and emails you picks from 1,318 restaurants.', href: gh('riddhixraina/cc-fall2026-assignment1'), tech: 'Python, AWS Lambda, Amazon Lex, DynamoDB, OpenSearch' },
+  { name: 'AI Photo Album', kind: 'Cloud computing, AWS', text: 'Search your photos by typing or talking, like “show me cats and dogs”.', href: gh('riddhixraina/ai-photo-album'), tech: 'Python, AWS Lambda, Rekognition, Amazon Lex, OpenSearch' },
+  { name: 'KernelTune', kind: 'AWS Trainium2', text: 'Two language models tune a chip kernel. Near-optimal runs rose from 3 in 30 to 29 in 30.', href: gh('yatharthMogra/aws-trainium'), tech: 'vLLM, Qwen3-8B, NKI' },
+  { name: 'LiveVid', kind: 'AWS Trainium2', text: 'A team port of live video generation, made 6.8 times faster to reach 38.4 frames a second.', href: gh('KrishJani/Live-Streaming-Video-Diffusion-on-Trainium2'), tech: 'PyTorch, NKI' },
+  { name: 'Keepsake', kind: 'iPhone app', text: 'Private photo search that runs on the phone. Built with Claude Code.', href: gh('riddhixraina/keepsake-ios'), tech: 'Swift' },
+  { name: 'EchoGuard', kind: '4th place, Columbia AI for Good', text: 'Listens for scam calls and texts the family.', href: gh('KrishJani/EchoGuard'), tech: 'Twilio' },
+  { name: 'PersonaSphere', kind: 'Edge computing', text: 'AI personas that remember each other, on Cloudflare.', href: gh('riddhixraina/cf-ai-personasphere'), tech: 'Cloudflare Workers' },
 ]
 
 // start and end are decimal years, drawn to scale.
@@ -107,7 +110,7 @@ export const education = [
 ]
 
 export const expertise = [
-  { area: 'AI agents and retrieval', text: 'Tool-calling agents, retrieval over documents, and the checks around both.', tools: 'Claude on Bedrock, Gemini, LangGraph, pgvector, ChromaDB, Databricks', proof: [['PrepPilot', '/work/preppilot/'], ['SEC filings agent', '/work/sec-filings-agent/']] },
+  { area: 'AI agents and retrieval', text: 'Tool-calling agents, retrieval over documents, and the checks around both.', tools: 'Claude, Amazon Bedrock, Gemini, LangGraph, pgvector, ChromaDB, Databricks', proof: [['PrepPilot', '/work/preppilot/'], ['CartBlanche', '/work/cartblanche/'], ['SEC filings agent', '/work/sec-filings-agent/']] },
   { area: 'GPU kernels and model serving', text: 'Writing kernels against the memory limit, and measuring what serving choices cost.', tools: 'PyTorch, Triton, CUDA C++, vLLM, NKI', proof: [['Triton kernels', '/work/triton-kernels/'], ['Quantization', '/work/llm-quantization/']] },
   { area: 'Backend and cloud', text: 'Services that carry real traffic, with retries, queues and an audit trail.', tools: 'Python, C#, TypeScript, FastAPI, .NET Core, gRPC, Redis, PostgreSQL, AWS, Azure', proof: [['Billing pipeline', '/work/wound-care-billing/'], ['Edge cache', '/work/edge-cache/']] },
   { area: 'Product and interface', text: 'The part people touch: web apps, maps and iPhone apps.', tools: 'React, Next.js, Mapbox, Swift, Playwright', proof: [['Pod', '/work/pod/'], ['Dolmen', '/work/dolmen/']] },

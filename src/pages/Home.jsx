@@ -1,3 +1,5 @@
+import Tech from '../components/Tech'
+import { tech } from '../data/tech'
 import Hero from '../components/Hero'
 import Wins from '../components/Wins'
 import { Links } from '../components/Layout'
@@ -7,6 +9,7 @@ import TourPrompt from '../components/TourPrompt'
 import { awardPictures, awards, certifications, community, education, expertise, led, moreWork, timeline, writing } from '../data/site'
 import CountyMap from '../figures/CountyMap'
 import KernelFigure from '../figures/KernelFigure'
+import AttackFigure from '../figures/AttackFigure'
 import LeakFigure from '../figures/LeakFigure'
 import Pipeline from '../figures/Pipeline'
 import RequestsFigure from '../figures/RequestsFigure'
@@ -56,6 +59,7 @@ export default function Home() {
           <div>
             <p className="lead">One of those wins became a company. Dolmen compares every county in the lower 48 states on power, water, climate and community support, before anyone buys land.</p>
             <p>I co-founded it with Krish Jani. I built the scoring model, along with the pipeline that reads bills, council agendas, news and public posts to learn how a place feels about a project. We’re in the iMasons Accelerator.</p>
+            <Tech of={tech['dolmen']} />
             <Links items={[['Read the case study', '/work/dolmen/'], ['Open the live preview', 'https://trydolmen.pages.dev/']]} />
           </div>
         </div>
@@ -68,6 +72,7 @@ export default function Home() {
             <h2>Ally: a campus companion for disabled students</h2>
             <p className="lead">A broken elevator can cost a student a class, then an evening of emails explaining why.</p>
             <p>I’m Ally’s CTO. It plans accessible routes, sends text alerts and class reminders, and drafts accommodation emails. It was one of 33 ventures in Base44’s first accelerator and has 100+ users.</p>
+            <Tech of={tech['ally']} />
             <Links items={[['Read the case study', '/work/ally/'], ['Open the app', 'https://ally-campus-care.base44.app/']]} />
           </div>
           <RouteFigure />
@@ -82,6 +87,7 @@ export default function Home() {
               <h2>Pod</h2>
               <p className="lead">Four AI agents can fill your grocery cart. None of them can spend your money.</p>
               <p>Neighbors in one building pool their carts to reach the delivery minimum, and each pays only their own share. I wrote the agents, the AWS infrastructure and most of the app.</p>
+              <Tech of={tech['pod']} />
               <Links items={[['Read the case study', '/work/pod/'], ['Try the demo', 'https://pod-building-carts.netlify.app']]} />
             </div>
             <div className="phones">
@@ -94,32 +100,49 @@ export default function Home() {
             <div>
               <p className="tag">0 of 30 attacks leaked the answer</p>
               <h2>PrepPilot</h2>
-              <p className="lead">An AI interviewer that knows when you’re stuck and still won’t tell you the solution.</p>
-              <p>I led the four-person team and built the interviewer, its hints and the five layers that stop it from giving too much away.</p>
+              <p className="lead">AI interview prep that works like a real coding interview.</p>
+              <p>You solve a problem in the editor while the interviewer follows your code, answers questions and gives hints. You get a scored report at the end.</p>
+              <p>I led the four-person team and built the interviewer, its hints and the checks that keep it from giving away the answer.</p>
+              <Tech of={tech['preppilot']} />
               <Links items={[['Read the case study', '/work/preppilot/'], ['See the code', 'https://github.com/Parth-Bhosale/PrepPilot']]} />
             </div>
             <LeakFigure />
           </div>
         </section>
-        <section className="scene bill">
+        <section className="scene cartb">
           <div className="wrap split mid">
+            <div>
+              <p className="tag">Successful attacks cut from 12.2% to 5.3%</p>
+              <h2>CartBlanche</h2>
+              <p className="lead">An AI shopping agent built to resist fake reviews and hidden instructions.</p>
+              <p>It decides whether to buy, suggest an alternative or skip, based on what you’ve bought before. In a team of three, I built the copied-review check, the verifier and the LLM judge that grades its explanations.</p>
+              <Tech of={tech['cartblanche']} />
+              <Links items={[['Read the case study', '/work/cartblanche/'], ['See the code', 'https://github.com/RohanBhalla/cart-blanche']]} />
+            </div>
+            <AttackFigure />
+          </div>
+        </section>
+        <section className="scene bill">
+          <div className="wrap split mid flip">
             <div>
               <p className="tag">1st place, Pulse Foundry</p>
               <h2>Wound-care billing</h2>
               <p className="lead">The records API refused about 30% of our requests. We finished with every record.</p>
               <p>A language model reads the clinical notes, but it never decides what gets billed. Each fact has to point to a sentence in the note.</p>
+              <Tech of={tech['wound-care-billing']} />
               <Links items={[['Read the case study', '/work/wound-care-billing/']]} />
             </div>
             <RequestsFigure />
           </div>
         </section>
         <section className="scene gpu">
-          <div className="wrap split mid flip">
+          <div className="wrap split mid">
             <div>
               <p className="tag">Up to 10 times faster than eager PyTorch</p>
               <h2>GPU kernels</h2>
               <p className="lead">The slow part of a language model layer is often moving data. These kernels move it once.</p>
               <p>I rewrote three operations from Llama and Qwen in Triton, with matching backward passes for training.</p>
+              <Tech of={tech['triton-kernels']} />
               <Links items={[['Read the case study', '/work/triton-kernels/'], ['See the code', 'https://github.com/riddhixraina/triton-fused-kernels']]} />
             </div>
             <KernelFigure />
@@ -129,14 +152,14 @@ export default function Home() {
 
       <section className="more"><div className="wrap">
         <h2>More things I’ve built</h2>
-        <ul>{moreWork.map((m) => <li key={m.name}><a href={m.href}><b>{m.name}</b><span>{m.text}</span><em>{m.kind}</em></a></li>)}</ul>
+        <ul>{moreWork.map((m) => <li key={m.name}><a href={m.href}><b>{m.name}</b><span>{m.text}<Tech of={m.tech} /></span><em>{m.kind}</em></a></li>)}</ul>
       </div></section>
 
       <section className="experience" id="experience"><div className="wrap">
         <h2>Experience</h2>
         <Gantt />
         <div className="role">
-          <div className="role-head"><h3>Optum, UnitedHealth Group</h3><p>Hyderabad, June 2022 to August 2025</p></div>
+          <div className="role-head"><h3>Optum, UnitedHealth Group</h3><p>Hyderabad, June 2022 to August 2025</p><Tech of={tech.optum} label="Worked with" /></div>
           <div className="role-body">
             <h4>Senior Software Engineer <span>March to August 2025</span></h4>
             <p>I worked on the email platform behind 12 internal clinical apps. It handles more than a million delivery records and webhooks a month.</p>
@@ -159,7 +182,7 @@ export default function Home() {
           </div>
         </div>
         <div className="role" id="research">
-          <div className="role-head"><h3>SET Group, NYU, with National Grid</h3><p>Graduate Researcher, April to December 2026</p></div>
+          <div className="role-head"><h3>Sustainable Energy Transitions Group, NYU</h3><p>Graduate Researcher, with National Grid. April to December 2026</p><Tech of={tech.research} label="Worked with" /></div>
           <div className="role-body">
             <p>How much gas does one building use in one month? Utilities plan around the answer, but nobody measures it for most of New York. I built the dataset and models to estimate it, advised by Prof. Dharik Mallapragada and Prof. Christoph Graf.</p>
             <Pipeline label="Building energy research" stages={[
@@ -213,7 +236,7 @@ export default function Home() {
       <section className="expertise" id="expertise"><div className="wrap split">
         <div className="hw"><h2>What I work with</h2><img src="/img/hardware.webp" width="900" height="1200" loading="lazy" alt="Riddhi smiling and holding an open piece of server hardware" /></div>
         <ul>{expertise.map((e) => (
-          <li key={e.area}><h3>{e.area}</h3><p>{e.text}</p><p className="tools-list">{e.tools}</p><Links items={e.proof} /></li>
+          <li key={e.area}><h3>{e.area}</h3><p>{e.text}</p><Tech of={e.tools} label="Tools" /><Links items={e.proof} /></li>
         ))}</ul>
       </div></section>
 

@@ -24,12 +24,12 @@ const sign = (top, title, line, hue) => () => text(1400, 875, (x, w, h) => {
 const departures = () => text(1400, 875, (x, w, h) => {
   x.fillStyle = '#0d0a1c'; x.fillRect(0, 0, w, h); x.fillStyle = '#ffcb3d'; x.font = font(750, 58); x.fillText('More work', 60, 92)
   moreWork.filter((m) => !['DocuFlow', 'SpecterRossAI', 'Astro-RAG'].includes(m.name)).forEach((m, i) => {
-    const y = 178 + i * 76; x.fillStyle = i % 2 ? '#141029' : '#1a1535'; x.fillRect(40, y - 50, w - 80, 68)
+    const step = Math.min(76, (h - 146) / (moreWork.length - 3)), y = 124 + step * (i + 0.7); x.fillStyle = i % 2 ? '#141029' : '#1a1535'; x.fillRect(40, y - step * 0.66, w - 80, step * 0.9)
     x.fillStyle = '#fff'; x.font = font(650, 42); x.fillText(m.name, 64, y); x.fillStyle = '#ffcb3d'; x.font = font(500, 34); x.textAlign = 'right'; x.fillText(m.kind, w - 64, y - 2); x.textAlign = 'left'
   })
 })
 const plate = (big, small) => () => text(1024, 512, (x, w, h) => {
-  x.fillStyle = '#160e3c'; x.fillRect(0, 0, w, h); x.textAlign = 'center'; x.fillStyle = '#fff'; let px = 170; do { x.font = font(800, px); px -= 6 } while (x.measureText(big).width > w - 120); x.fillText(big, w / 2, 270); x.fillStyle = '#ffcb3d'; x.font = font(600, 62); x.fillText(small, w / 2, 390)
+  x.fillStyle = '#160e3c'; x.fillRect(0, 0, w, h); x.textAlign = 'center'; x.fillStyle = '#fff'; const rows = [big].flat(); let px = rows.length > 1 ? 118 : 170; do { x.font = font(800, px); px -= 6 } while (rows.some((r) => x.measureText(r).width > w - 100)); rows.forEach((r, i) => x.fillText(r, w / 2, rows.length > 1 ? 165 + i * 122 : 270)); x.fillStyle = '#ffcb3d'; x.font = font(600, 62); x.fillText(small, w / 2, 390)
 })
 const podShot = (redraw) => () => text(1400, 875, (x, w, h) => {
   x.fillStyle = '#ffcb3d'; x.fillRect(0, 0, w, h)
@@ -48,11 +48,12 @@ function allScreens() {
     if (w.key === 'pod') { const s = avenue(BOARD_Z[i], boardSide(i), { ...o, draw: podShot(() => { if (s.pic.material.map) s.pic.material.map.needsUpdate = true }) }) } else avenue(BOARD_Z[i], boardSide(i), { ...o, focus: FOCUS[w.key], src: `/img/screen-${w.key}-${size}.webp` })
   })
   avenue(WORK_Z[0], 1, { src: '/img/screen-preppilot-1010.webp', h: 8.2, tint: '#8b78f5', data: { href: '/work/preppilot/' } })
-  avenue(WORK_Z[1], -1, { draw: sign('Up to 10 times faster than eager PyTorch', ['GPU', 'kernels'], 'Llama and Qwen operations, rewritten in Triton', '#5fe0c6'), tint: '#5fe0c6', data: { href: '/work/triton-kernels/' } })
-  avenue(WORK_Z[2], 1, { draw: departures, tint: '#ffcb3d' })
+  avenue(WORK_Z[1], -1, { draw: sign('Successful attacks: 12.2% down to 5.3%', ['CartBlanche'], 'A shopping agent built to resist fake reviews', '#ffcb3d'), tint: '#ff9f68', data: { href: '/work/cartblanche/' } })
+  avenue(WORK_Z[2], 1, { draw: sign('Up to 10 times faster than eager PyTorch', ['GPU', 'kernels'], 'Llama and Qwen operations, rewritten in Triton', '#5fe0c6'), tint: '#5fe0c6', data: { href: '/work/triton-kernels/' } })
+  avenue(WORK_Z[3], -1, { draw: departures, tint: '#ffcb3d' })
   const face = Math.PI / 2
   put({ draw: plate('Optum', '2022 to 2025'), w: 20, h: 10, at: [TOWER.x + 17.4, 50, TOWER.z], turn: face, tint: '#ffcb3d' })
-  put({ draw: plate('SET Group', 'NYU, 2026'), w: 18, h: 9, at: [TOWER.x + 15.4, 99, TOWER.z], turn: face, tint: '#bda9ff' })
+  put({ draw: plate(['Sustainable Energy', 'Transitions Group'], 'NYU, 2026'), w: 18, h: 9, at: [TOWER.x + 15.4, 99, TOWER.z], turn: face, tint: '#bda9ff' })
   put({ draw: plate('Dolmen, Ally', 'Co-founder and CTO'), w: 17, h: 8.5, at: [TOWER.x + 12.9, 139, TOWER.z], turn: face, tint: '#ff8a6b' })
   awards.forEach(([key], i) => { const s = i % 2 ? 1 : -1, row = Math.floor(i / 2); put({ src: `/img/award-${key}-1400.webp`, w: 6.3, h: 4.5, at: [s * 6.6, 4.4, PARK - 584 - row * 8], turn: -s * 0.42, thin: true, posts: true, tint: '#ffc58a', data: { award: i } }) })
   ;[['/img/we26-booth-1200.webp', 8, 6, -8.6, 0.24], ['/img/we26-gear-1600.webp', 7.6, 6.84, 0, 0], ['/img/we26-group-1600.webp', 8, 6, 8.6, -0.24]].forEach(([src, w, h, x, turn]) => put({ src, w, h, at: [x, 6.6, PARK - 692 + Math.abs(x) * 0.2], turn, thin: true, posts: true, tint: '#bda9ff' }))
@@ -148,7 +149,7 @@ export async function createCity(canvas, { low = false, calm = false, buffer = f
     sun.intensity = t.sun * 1.7; sun.color.copy(shared.light.value); sun.target.position.copy(eye); sun.position.copy(eye).addScaledVector(shared.sun.value, 100); sun.position.y += 16
     scene.fog.color.copy(shared.cool.value).lerp(shared.pink.value, 0.3).multiplyScalar(0.6); scene.fog.density = shared.density.value; sky.position.copy(camera.position)
     for (const b_ of boards) if (Math.hypot(b_.at[1] - eye.y, b_.at[2] - eye.z) < 170) b_.load()
-    return { arrived, from: i, to: Math.min(n - 1, i + 1), f, left: Math.abs(start[goal] - pos), goal }
+    return { arrived, from: i, to: Math.min(n - 1, i + 1), f, left: Math.abs(start[goal] - pos), goal, speed, height: eye.y, z: cab.position.z, driving: Boolean(drive) }
   }
   const draw = () => (composer ? composer.render() : renderer.render(scene, camera))
 

@@ -6,7 +6,7 @@ export const GAP = 90
 export const BOARD_Z = WIN_ORDER.map((_, i) => 20 - i * GAP)
 export const boardSide = (i) => (i % 2 ? -1 : 1)
 export const SIGNS_Z = -730, PLAZA_Z = -870, TOWER = { x: -42, z: -1290 }, PARK = -840 // PARK shifts the whole square
-export const WORK_Z = [-1000, -1090, -1180]
+export const WORK_Z = [-1000, -1060, -1120, -1180]
 const q = (x, y, z) => [x, y, z + PARK]
 
 const board = (id, z, s, sky) => ({ id, p: [-4.5 * s, 7.6, z + 10.8], l: [11.5 * s, 8.95, z], back: 8, side: s > 0 ? 'left' : 'right', sky, cab: z + 3, drive: true })
@@ -17,8 +17,9 @@ export const stops = [
   { id: 'skills', p: [0, 3.4, -706], l: [0, 21, -756], side: 'left', sky: 1.45, cab: -720, drive: true },
   { id: 'dolmen', p: [-22, 38, -822], l: [-55, 1, -872], side: 'right', sky: 1.6, cab: -842, drive: true, near: 58, out: 48 },
   board('preppilot', WORK_Z[0], 1, 1.7),
-  board('triton', WORK_Z[1], -1, 1.78),
-  board('more', WORK_Z[2], 1, 1.85),
+  board('cartblanche', WORK_Z[1], -1, 1.75),
+  board('triton', WORK_Z[2], 1, 1.8),
+  board('more', WORK_Z[3], -1, 1.85),
   { id: 'optum', p: [15, 46, -1244], l: [-30, 54, -1290], side: 'left', sky: 2, cab: -1258, near: 62 },
   { id: 'research', p: [32, 98, -1272], l: [-32, 102, -1292], side: 'right', sky: 2.05, cab: -1258 },
   { id: 'founder', p: [16, 146, -1342], l: [-36, 142, -1290], side: 'left', sky: 2.1, cab: -1258, via: [[q(12, 112, -545), q(0, 26, -640)], [q(3, 34, -548), q(0, 6, -640)]] },

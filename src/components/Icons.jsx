@@ -16,6 +16,8 @@ const paths = {
   cube: <path strokeLinejoin="round" d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3zM4 7.3l8 4.6 8-4.6M12 11.9v9.3" />,
   play: <path fill="currentColor" d="M7 4.5v15l12-7.5z" />,
   pause: <path strokeWidth="3.500" d="M8.500 5v14M15.500 5v14" />,
+  sound: <><path strokeLinejoin="round" d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500z" /><path d="M16 9q2.200 3 0 6M18.800 6.500q4 5.500 0 11" /></>,
+  mute: <><path strokeLinejoin="round" d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500z" /><path d="m16.500 9.500 5 5M21.500 9.500l-5 5" /></>,
   menu: <path d="M3 7h18M3 12h18M3 17h18" />,
 }
 

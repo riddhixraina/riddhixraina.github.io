@@ -39,3 +39,5 @@ When adding a case study, keep the page title to 50–60 characters and the desc
 Search Console and Google Analytics are off until `site.verification` and `site.analytics` are filled in. Analytics loads only after a visitor agrees.
 
 The résumé buttons open a copy on Google Drive (`site.resume`). After `npm run resume`, upload the new PDF there with Manage versions, which keeps the same link.
+
+Technology logos in `public/logos` come from [SVG Logos](https://github.com/gilbarbara/logos) and [Simple Icons](https://simpleicons.org) (CC0), [Devicon](https://devicon.dev), [Lobe Icons](https://github.com/lobehub/lobe-icons) and [aws-icons](https://www.npmjs.com/package/aws-icons) (MIT). They are trademarks of their owners and only show what a project was built with.

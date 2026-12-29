@@ -1,6 +1,7 @@
 import Icon from '../components/Icons'
 import { Links } from '../components/Layout'
 import { useLightbox } from '../components/useLightbox'
+import Tech from '../components/Tech'
 import Shot from '../components/Shot'
 import { photosFor } from '../data/photos'
 import Pipeline from '../figures/Pipeline'
@@ -9,7 +10,7 @@ import { cases } from './cases'
 
 // Two other case studies on a neighboring subject
 const related = {
-  dolmen: ['wildfire', 'ally'], ally: ['nyc-transit-hub', 'preppilot'], pod: ['preppilot', 'ally'], preppilot: ['specterross', 'pod'],
+  dolmen: ['wildfire', 'ally'], ally: ['nyc-transit-hub', 'preppilot'], pod: ['preppilot', 'ally'], preppilot: ['cartblanche', 'specterross'], cartblanche: ['preppilot', 'sec-filings-agent'],
   docuflow: ['sec-filings-agent', 'wound-care-billing'], 'wound-care-billing': ['docuflow', 'edge-cache'], 'triton-kernels': ['llm-quantization', 'edge-cache'], 'llm-quantization': ['triton-kernels', 'edge-cache'],
   'edge-cache': ['llm-quantization', 'nyc-transit-hub'], 'sec-filings-agent': ['astro-rag', 'docuflow'], specterross: ['preppilot', 'astro-rag'], 'astro-rag': ['sec-filings-agent', 'specterross'],
   wildfire: ['dolmen', 'astro-rag'], 'nyc-transit-hub': ['ally', 'edge-cache'],
@@ -33,7 +34,7 @@ export default function Case({ item: c }) {
           </div>
           {c.shot && Fig && <Shot name={c.shot} eager />}
         </div>
-        <dl className="wrap case-facts">{c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl className="wrap case-facts">{c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{k === 'Built with' ? <Tech of={v} /> : v}</dd></div>)}</dl>
       </header>
       <div className={c.wide ? 'case-fig full' : 'case-fig wrap'}>{Fig ? <Fig /> : <Shot name={c.shot} sizes="(max-width: 1100px) 92vw, 1000px" eager />}</div>
       <div className="wrap rows">

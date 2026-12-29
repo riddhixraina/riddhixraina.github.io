@@ -3,11 +3,13 @@ import Icon from '../components/Icons'
 import { Links, Socials } from '../components/Layout'
 import { useLightbox } from '../components/useLightbox'
 import { endRide, leaveAt } from '../ride'
+import Tech, { TechIcons } from '../components/Tech'
+import { tech } from '../data/tech'
 import { awards, awardPictures, certifications, education, expertise, led, moreWork, site, wins, writing } from '../data/site'
 import { Segmented } from '../figures/Controls'
 import { WIN_ORDER } from '../three/city/shots'
 
-const winStop = (w) => ({ when: w.date, id: `win-${w.key}`, tag: w.results, h: w.name, where: `${w.event}, ${w.date}`, body: <p>{w.text}</p>, links: w.links })
+const winStop = (w) => ({ when: w.date, id: `win-${w.key}`, tag: w.results, h: w.name, where: `${w.event}, ${w.date}`, body: <p>{w.text}</p>, tech: tech[w.links[0][1].split('/')[2]], links: w.links })
 const others = moreWork.filter((m) => !['DocuFlow', 'SpecterRossAI', 'Astro-RAG'].includes(m.name))
 
 // One card for each stop. Order must match three/city/shots.js.
@@ -15,13 +17,14 @@ const cards = [
   { id: 'hello', short: 'Start', chapter: 'Start', side: 'left', h1: true, h: site.name, body: <><p className="lead">Software engineer and startup co-founder in New York. I build AI agents, GPU kernels and the apps around them.</p><p>Take a cab ride through my work, from sunset to sunrise. My hackathon wins come in the order they happened.</p></>, start: true },
   { id: 'about', short: 'Brooklyn Bridge', side: 'right', h: 'Over the bridge', body: <><p>I’m a master’s student in Computer Science at NYU. Before that I spent three years at Optum, where I became a Senior Software Engineer.</p><p>I graduate in May 2027 and I’m looking for software and machine learning engineering roles.</p></>, links: [['View résumé', site.resume]] },
   ...WIN_ORDER.map((k) => wins.find((w) => w.key === k)).map((w, i) => ({ ...winStop(w), chapter: i ? undefined : 'Wins', side: i % 2 ? 'right' : 'left' })),
-  { id: 'skills', chapter: 'Skills', side: 'left', h: 'What I work with', body: <ul className="t-list">{expertise.map((e) => <li key={e.area}><b>{e.area}</b><span>{e.tools}</span></li>)}</ul> },
-  { id: 'dolmen', chapter: 'Dolmen', side: 'right', h: 'Dolmen', where: 'Co-founder, with Krish Jani', map: true, body: <p>Where does the next data center belong? I built the scoring model, and the pipeline that reads how a place feels about a project. This floor shows 3,109 real counties, with the ones ruled out in red.</p>, links: [['Case study', '/work/dolmen/'], ['Live preview', 'https://trydolmen.pages.dev/']] },
-  { id: 'preppilot', chapter: 'Work', side: 'left', tag: ['0 of 30 attacks leaked the answer'], h: 'PrepPilot', body: <p>An AI interviewer that knows when you’re stuck and still won’t tell you the solution. I led the four-person team and built the interviewer, its hints and the five layers that stop it from giving too much away.</p>, links: [['Case study', '/work/preppilot/'], ['Code', 'https://github.com/Parth-Bhosale/PrepPilot']] },
-  { id: 'triton', side: 'right', tag: ['Up to 10 times faster than eager PyTorch'], h: 'GPU kernels', body: <p>The slow part of a language model layer is often moving data. I rewrote three operations from Llama and Qwen in Triton so they move it once.</p>, links: [['Case study', '/work/triton-kernels/'], ['Code', 'https://github.com/riddhixraina/triton-fused-kernels']] },
-  { id: 'more', short: 'More work', side: 'left', h: 'More things I’ve built', body: <ul className="t-list tight">{others.map((m) => <li key={m.name}><a href={m.href}>{m.name}</a><span>{m.kind}</span></li>)}</ul> },
-  { id: 'optum', when: '2022 to 2025', chapter: 'Experience', side: 'left', short: 'Optum', h: 'Optum, UnitedHealth Group', where: 'Software Engineer, then Senior Software Engineer. June 2022 to August 2025', body: <ul className="t-list"><li><b>35% lower response time</b><span>On an email dispatch API behind 12 clinical apps, at the 95th percentile.</span></li><li><b>12+ hours a week saved</b><span>By a GPT-4 code review agent. An engineer approves every comment.</span></li><li><b>5,000+ people a day</b><span>Use the rate management app I built in React and .NET Core.</span></li></ul>, links: [['Read more', '/#experience']] },
-  { id: 'research', when: '2026', short: 'NYU research', side: 'right', h: 'SET Group, NYU, with National Grid', where: 'Graduate Researcher, April to December 2026', body: <p>How much gas does one building use in one month? Nobody measures it for most of New York. I built the dataset and models to estimate it, from 10,189 buildings in Brooklyn and Queens.</p>, links: [['Read more', '/#research']] },
+  { id: 'skills', chapter: 'Skills', side: 'left', h: 'What I work with', body: <ul className="t-list">{expertise.map((e) => <li key={e.area}><b>{e.area}</b><Tech of={e.tools} label="Tools" /></li>)}</ul> },
+  { id: 'dolmen', tech: tech.dolmen, chapter: 'Dolmen', side: 'right', h: 'Dolmen', where: 'Co-founder, with Krish Jani', map: true, body: <p>Where does the next data center belong? I built the scoring model, and the pipeline that reads how a place feels about a project. This floor shows 3,109 real counties, with the ones ruled out in red.</p>, links: [['Case study', '/work/dolmen/'], ['Live preview', 'https://trydolmen.pages.dev/']] },
+  { id: 'preppilot', tech: tech.preppilot, chapter: 'Work', side: 'left', tag: ['0 of 30 attacks leaked the answer'], h: 'PrepPilot', body: <><p>AI interview prep that works like a real coding interview. You solve a problem in the editor while the interviewer follows your code, answers questions and gives hints. You get a scored report at the end.</p><p>I led the four-person team and built the interviewer, its hints and the checks that keep it from giving away the answer.</p></>, links: [['Case study', '/work/preppilot/'], ['Code', 'https://github.com/Parth-Bhosale/PrepPilot']] },
+  { id: 'cartblanche', tech: tech.cartblanche, side: 'right', tag: ['Successful attacks cut from 12.2% to 5.3%'], h: 'CartBlanche', body: <><p>An AI shopping agent built to resist fake reviews and hidden instructions. It decides whether to buy, suggest an alternative or skip, based on what you’ve bought before.</p><p>In a team of three, I built the copied-review check, the verifier and the LLM judge.</p></>, links: [['Case study', '/work/cartblanche/'], ['Code', 'https://github.com/RohanBhalla/cart-blanche']] },
+  { id: 'triton', tech: tech['triton-kernels'], side: 'left', tag: ['Up to 10 times faster than eager PyTorch'], h: 'GPU kernels', body: <p>The slow part of a language model layer is often moving data. I rewrote three operations from Llama and Qwen in Triton so they move it once.</p>, links: [['Case study', '/work/triton-kernels/'], ['Code', 'https://github.com/riddhixraina/triton-fused-kernels']] },
+  { id: 'more', short: 'More work', side: 'right', h: 'More things I’ve built', body: <ul className="t-list tight">{others.map((m) => <li key={m.name}><a href={m.href}>{m.name}</a><TechIcons of={m.tech} /></li>)}</ul> },
+  { id: 'optum', tech: tech.optum, when: '2022 to 2025', chapter: 'Experience', side: 'left', short: 'Optum', h: 'Optum, UnitedHealth Group', where: 'Software Engineer, then Senior Software Engineer. June 2022 to August 2025', body: <ul className="t-list"><li><b>35% lower response time</b><span>On an email dispatch API behind 12 clinical apps, at the 95th percentile.</span></li><li><b>12+ hours a week saved</b><span>By a GPT-4 code review agent. An engineer approves every comment.</span></li><li><b>5,000+ people a day</b><span>Use the rate management app I built in React and .NET Core.</span></li></ul>, links: [['Read more', '/#experience']] },
+  { id: 'research', tech: tech.research, when: '2026', short: 'NYU research', side: 'right', h: 'Sustainable Energy Transitions Group', where: 'Graduate Researcher, NYU, with National Grid. April to December 2026', body: <p>How much gas does one building use in one month? Nobody measures it for most of New York. I built the dataset and models to estimate it, from 10,189 buildings in Brooklyn and Queens.</p>, links: [['Read more', '/#research']] },
   { id: 'founder', when: '2026', side: 'left', h: 'Founder, twice', where: 'New York, 2026', body: <><p>I co-founded Dolmen, now in the iMasons Accelerator.</p><p>I’m also CTO of Ally, a campus companion for disabled students. It has 100+ users and was one of 33 ventures in Base44’s first accelerator.</p></>, links: [['Dolmen', '/work/dolmen/'], ['Ally', '/work/ally/']] },
   { id: 'awards', when: '2023 to 2025', short: 'Diamond awards', chapter: 'Awards', side: 'left', h: 'Seven Diamond awards at Optum', awards: true },
   { id: 'nyu', when: 'since 2025', chapter: 'NYU', side: 'right', h: 'Education', body: <ul className="t-list">{education.map((e) => <li key={e.school}><b>{e.school}</b><span>{e.degree}<br />{e.dates}<br />{e.grade} {e.of}</span></li>)}<li><b>Certifications</b><span>{certifications.map(([n]) => n).join(', ')}</span></li></ul> },
@@ -39,6 +42,8 @@ export default function Tour() {
   const [at, setAt] = useState(0) // the stop it has reached, or -1 on the road
   const [leg, setLeg] = useState([0, 1])
   const [moved, setMoved] = useState(false) // cards fade only once the ride has begun, never while the page loads
+  const [sound, setSound] = useState(false)
+  const audio = useRef(null) // { ctx, play }
   const [auto, setAuto] = useState(false)
   const [state, setState] = useState('loading')
   const [mode, setMode] = useState('grid')
@@ -65,6 +70,7 @@ export default function Tour() {
       if (document.hidden) return
       const r = city.current.frame(dt, true)
       if (r.arrived !== was) { was = r.arrived; setAt(was); setMoved(true) }
+      if (audio.current?.ctx.state === 'running') audio.current.play?.ride(r)
       const key = `${r.from}-${r.to}`; if (key !== road) { road = key; setLeg([r.from, r.to]) }
       strip.current.style.setProperty('--f', r.f); away.current.textContent = `${Math.round(r.left / 10) * 10} m`
       if (dot.current && line.current) {
@@ -114,6 +120,32 @@ export default function Tour() {
     return () => clearTimeout(t)
   }, [auto, at, now])
 
+  // Sound stays off until a visitor asks for it. Browsers only allow it to start from a click or key press.
+  const hear = async (want) => {
+    setSound(want); try { localStorage.setItem('ride-sound', want ? 'on' : 'off') } catch { /* private mode */ }
+    if (!want) { audio.current?.play?.off(); return }
+    if (!audio.current) {
+      const Ctx = window.AudioContext ?? window.webkitAudioContext; if (!Ctx) { setSound(false); return }
+      const mine = audio.current = { ctx: new Ctx(), play: null }
+      mine.ctx.resume(); const { createSound } = await import('../three/city/sound')
+      if (mine.ctx.state !== 'closed') mine.play = createSound(mine.ctx)
+    } else audio.current.ctx.resume()
+    let still = 'on'; try { still = localStorage.getItem('ride-sound') } catch { /* private mode */ }
+    if (still !== 'off') audio.current?.play?.on()
+  }
+  const hearRef = useRef(hear)
+  useEffect(() => { hearRef.current = hear })
+  useEffect(() => {
+    let wanted = false; try { wanted = localStorage.getItem('ride-sound') === 'on' } catch { /* private mode */ }
+    const wake = (e) => { removeEventListener('pointerup', wake); removeEventListener('keydown', wake); if (!audio.current && !e.target.closest?.('.t-sound, a')) hearRef.current(true) }
+    if (wanted) { addEventListener('pointerup', wake); addEventListener('keydown', wake) }
+    const hide = () => { const a = audio.current; if (a) { if (document.hidden) a.ctx.suspend(); else a.ctx.resume() } }
+    document.addEventListener('visibilitychange', hide)
+    // Links to other sites open beside the ride, so it's still here afterwards
+    for (const a of list.current.querySelectorAll('a[href^="http"]')) { a.target = '_blank'; a.rel = 'noopener'; a.title = 'Opens in a new tab' }
+    return () => { removeEventListener('pointerup', wake); removeEventListener('keydown', wake); document.removeEventListener('visibilitychange', hide); audio.current?.ctx.close(); audio.current = null }
+  }, [])
+
   // Keep the address on the current stop, so Back and refresh return to it
   useEffect(() => {
     if (state !== 'ready') return
@@ -130,12 +162,15 @@ export default function Tour() {
   const chapter = chapters.findLast(([, i]) => i <= now)
   const label = (c) => <><b>{c.short ?? c.h}</b>{c.when && <span>{c.when.replace(/^([A-Z][a-z]{2})[a-z]+ /, '$1 ')}</span>}</>
   return (
-    <div className={`tour ${state}${moved ? ' moved' : ''}`} onClickCapture={leaving}>
+    <div className={`tour ${state}${moved ? ' moved' : ''}`} onClickCapture={leaving} onAuxClickCapture={leaving}>
       <a className="skip" href="#hello">Skip to content</a>
       <canvas ref={canvas} aria-hidden="true" />
       <header className="t-top">
         <a className="t-name" href="/">{site.name}</a>
-        <a className="button t-exit" href="/"><Icon name="back" size={18} />Classic site</a>
+        <div className="t-tools">
+          <button type="button" className="button t-exit t-sound" aria-label={`Sound ${sound ? 'on' : 'off'}`} onClick={() => hear(!sound)}><Icon name={sound ? 'sound' : 'mute'} /><span>Sound {sound ? 'on' : 'off'}</span></button>
+          <a className="button t-exit" href="/"><Icon name="back" size={18} /><span>Classic<i> site</i></span></a>
+        </div>
       </header>
       <div className={at < 0 ? 't-leg on' : 't-leg'} ref={strip} aria-hidden="true">
         <p>{label(cards[leg[0]])}</p>
@@ -154,8 +189,9 @@ export default function Tour() {
               {c.body}
               {c.map && <><Segmented label="Rule" value={mode} onChange={pick} options={views} /><p className="t-where"><span aria-live="polite">{says[mode]}</span> Public data from HIFLD, WRI and FEMA, not Dolmen’s scores.</p></>}
               {c.awards && <><p>Colleagues nominated me for these. Select one to see it full size.</p><ul className="t-list tight">{awards.map(([key, kind, date], n) => <li key={key}><a href={awardPictures[n].src} onClick={openAward(n)}>{kind}</a><span>{date}</span></li>)}</ul></>}
+              {c.tech && <Tech of={c.tech} />}
               {c.links && <Links items={c.links} />}
-              {c.start && state === 'ready' && <><button type="button" className="button gold" onClick={() => setAuto(true)}><Icon name="play" />Start the ride</button><p className="t-where">Or scroll to drive it yourself.</p></>}
+              {c.start && state === 'ready' && <><div className="actions"><button type="button" className="button gold" onClick={() => { hear(true); setAuto(true) }}><Icon name="sound" />Ride with sound</button><button type="button" className="button ghost" onClick={() => { hear(false); setAuto(true) }}><Icon name="play" />Ride quietly</button></div><p className="t-where">Or scroll to drive it yourself.</p></>}
             </div>
           </section>
         )

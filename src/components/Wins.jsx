@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { wins } from '../data/site'
 import { Links } from './Layout'
 import Shot from './Shot'
+import Tech from './Tech'
+import { tech } from '../data/tech'
 
 // The screens sit in a stack. Scrolling the list lifts the front one away.
 export default function Wins() {
@@ -38,6 +40,7 @@ export default function Wins() {
                 <h3>{w.name}</h3>
                 <p className="where">{w.event}, {w.date}</p>
                 <p>{w.text}</p>
+                <Tech of={tech[w.links[0][1].split('/')[2]]} />
                 <Links items={w.links} />
               </div>
             </li>
