@@ -2,6 +2,7 @@ import Icon from '../components/Icons'
 import { Links } from '../components/Layout'
 import { useLightbox } from '../components/useLightbox'
 import Tech from '../components/Tech'
+import Trophies from '../components/Trophies'
 import Shot from '../components/Shot'
 import { photosFor } from '../data/photos'
 import Pipeline from '../figures/Pipeline'
@@ -34,7 +35,7 @@ export default function Case({ item: c }) {
           </div>
           {c.shot && Fig && <Shot name={c.shot} eager />}
         </div>
-        <dl className="wrap case-facts">{c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{k === 'Built with' ? <Tech of={v} /> : v}</dd></div>)}</dl>
+        <dl className="wrap case-facts">{c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{k === 'Built with' ? <Tech of={v} /> : <>{k === 'Result' && <Trophies of={v} />}{v}</>}</dd></div>)}</dl>
       </header>
       <div className={c.wide ? 'case-fig full' : 'case-fig wrap'}>{Fig ? <Fig /> : <Shot name={c.shot} sizes="(max-width: 1100px) 92vw, 1000px" eager />}</div>
       <div className="wrap rows">

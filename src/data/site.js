@@ -29,44 +29,59 @@ const gh = (path) => `https://github.com/${path}`
 export const wins = [
   {
     key: 'wound', name: 'Wound-care billing', results: ['1st place'], event: 'Pulse Foundry AI × ABI Frameworks', date: 'June 2026', tint: '#ff9f68',
-    text: 'Reads clinical notes from an API that refuses about 30% of requests, then gives billers decisions they can trace to a sentence.',
+    text: 'Extracts sentence-level billing evidence from clinical notes. Built to stay resilient when the source API rejects about 30% of requests.',
+    stats: [['1,203', 'API calls completed, none lost'], ['2 min', 'to process about 300 mock patients']],
     links: [['Case study', '/work/wound-care-billing/'], ['Code', gh('pulseNYC-Skywalkers/backend')]],
   },
   {
     key: 'dolmen', name: 'Dolmen', results: ['1st place'], event: 'iMasons Sustainable Data Center Challenge', date: 'October 2026', tint: '#43c9b0',
-    text: 'Compares 3,109 US counties on power, water, climate and local opposition before anyone commits to a data center site. It’s now a company.',
+    text: 'Compares every county in the lower 48 states on power, water, climate and local opposition, before anyone commits to a data center site. It’s now a company.',
+    stats: [['3,109', 'US counties compared'], ['35+', 'public data sources']],
     links: [['Case study', '/work/dolmen/'], ['Live preview', 'https://trydolmen.pages.dev/']],
   },
   {
     key: 'ally', name: 'Ally', results: ['1st place'], event: 'Cross-Campus Base44 Hackathon, NYU × The New School', date: 'April 2026', tint: '#ff7a6b',
-    text: 'Helps disabled students get across campus, keep up with class and ask for accommodations. It went on to Base44’s first accelerator.',
+    text: 'Plans accessible routes, sends class reminders and drafts accommodation emails for disabled students.',
+    stats: [['100+', 'users'], ['1 of 33', 'ventures in Base44’s first accelerator']],
     links: [['Case study', '/work/ally/'], ['Live app', 'https://ally-campus-care.base44.app/']],
   },
   {
     key: 'docuflow', name: 'DocuFlow', results: ['2nd of 500+ teams'], event: 'AWS Global Financial AI Hackathon', date: 'November 2025', tint: '#ffc93c',
-    text: 'Checks invoices against the contracts behind them and marks each mismatch on the PDF.',
+    text: 'Checks invoices against the contracts behind them, and marks each mismatch on the PDF.',
+    stats: [['500+', 'teams competed'], ['60%', 'less time on manual review']],
     links: [['Case study', '/work/docuflow/'], ['Demo video', 'https://www.youtube.com/watch?v=YDsY8cSbjls']],
   },
   {
     key: 'pod', name: 'Pod', results: ['2nd place'], event: 'Bilt Hackathon', date: 'December 2026', tint: '#ffc93c',
     text: 'Lets neighbors in one building pool their grocery carts to reach the delivery minimum. AI agents can fill the cart, but none of them can spend money.',
+    stats: [['4', 'AI agents'], ['6 sec', 'to turn a request into a grocery cart']],
     links: [['Case study', '/work/pod/'], ['Live demo', 'https://pod-building-carts.netlify.app']],
   },
   {
     key: 'specter', name: 'SpecterRossAI', results: ['2nd place', 'Best Use of Databricks'], event: 'NYU Startup Week', date: 'February 2026', tint: '#bda9ff',
-    text: 'A courtroom you practice in out loud. You argue against an AI opponent that has read the case file and can be interrupted.',
+    text: 'Runs a practice trial out loud. You argue against an AI opponent that has read the case file, and you can interrupt it mid-sentence.',
     links: [['Case study', '/work/specterross/'], ['Article', 'https://astro-rag.hashnode.dev/specterrossai'], ['Demo video', 'https://youtu.be/Bz1KjvinjrA'], ['Code', gh('SpecterRossAI')]],
   },
   {
     key: 'astro', name: 'Astro-RAG', results: ['Best Use of Cloudflare'], event: 'NASA Space Apps, New York', date: 'October 2025', tint: '#ff9f68',
     text: 'Answers questions from space-biology papers, with citations. When the papers don’t cover a question, it says so.',
+    stats: [['24 hours', 'from first idea to finished build']],
     links: [['Case study', '/work/astro-rag/'], ['Article', 'https://astro-rag.hashnode.dev/astro-rag-a-space-biology-knowledge-engine'], ['Demo video', 'https://youtu.be/WYewpQNFzAk'], ['Code', gh('skywalkers77/cf_ai_astro-rag')]],
   },
   {
     key: 'transit', name: 'NYC Transit Hub', results: ['Best Project'], event: 'NYU LeetCode Bootcamp, voted by industry judges', date: 'May 2026', tint: '#bda9ff',
-    text: 'Brings live MTA train times, service alerts and elevator outages into one place for 1,488 stops, plus a trip planner.',
+    text: 'Brings live MTA train times, service alerts and elevator outages into one place, and plans trips around them.',
+    stats: [['1,488', 'stops covered'], ['30 sec', 'between train time updates']],
     links: [['Case study', '/work/nyc-transit-hub/'], ['Live app', 'https://nyc-transit-hub-1-5zwl.onrender.com'], ['Code', gh('riddhixraina/nyc-transit-hub')]],
   },
+]
+
+// The headline numbers under the introduction
+export const numbers = [
+  ['8', 'hackathon wins, three of them 1st place'],
+  ['2nd', 'of 500+ teams at AWS’s global AI hackathon'],
+  ['5,000+', 'people a day used the app I built at Optum'],
+  ['100+', 'users on Ally, where I’m CTO'],
 ]
 
 export const moreWork = [

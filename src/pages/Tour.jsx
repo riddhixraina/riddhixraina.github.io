@@ -4,12 +4,14 @@ import { Links, Socials } from '../components/Layout'
 import { useLightbox } from '../components/useLightbox'
 import { asked, endRide, leaveAt } from '../ride'
 import Tech, { TechIcons } from '../components/Tech'
+import { Placed } from '../components/Trophies'
+import { Stats } from '../components/Wins'
 import { tech } from '../data/tech'
 import { awards, awardPictures, certifications, education, expertise, led, moreWork, site, wins, writing } from '../data/site'
 import { Segmented } from '../figures/Controls'
 import { WIN_ORDER } from '../three/city/shots'
 
-const winStop = (w) => ({ when: w.date, id: `win-${w.key}`, tag: w.results, h: w.name, where: `${w.event}, ${w.date}`, body: <p>{w.text}</p>, tech: tech[w.links[0][1].split('/')[2]], links: w.links })
+const winStop = (w) => ({ when: w.date, id: `win-${w.key}`, results: w.results, h: w.name, where: `${w.event}, ${w.date}`, body: <><p>{w.text}</p>{w.stats && <Stats of={w.stats} />}</>, tech: tech[w.links[0][1].split('/')[2]], links: w.links })
 const others = moreWork.filter((m) => !['DocuFlow', 'SpecterRossAI', 'Astro-RAG'].includes(m.name))
 
 // One card for each stop. Order must match three/city/shots.js.
@@ -183,6 +185,7 @@ export default function Tour() {
         return (
           <section key={c.id} id={c.id} className={`t-stop ${c.side}`} onFocus={() => { if (state === 'ready' && i !== now) press(i) }}>
             <div className={i === at ? 't-card on' : 't-card'}>
+              {c.results && <Placed results={c.results} />}
               {c.tag && <p className="t-tag">{c.tag.map((t) => <b key={t}>{t}</b>)}</p>}
               <H>{c.h}</H>
               {c.where && <p className="t-where">{c.where}</p>}
@@ -191,18 +194,18 @@ export default function Tour() {
               {c.awards && <><p>Colleagues nominated me for these. Select one to see it full size.</p><ul className="t-list tight">{awards.map(([key, kind, date], n) => <li key={key}><a href={awardPictures[n].src} onClick={openAward(n)}>{kind}</a><span>{date}</span></li>)}</ul></>}
               {c.tech && <Tech of={c.tech} />}
               {c.links && <Links items={c.links} />}
-              {c.start && state === 'ready' && <><div className="actions"><button type="button" className="button gold" onClick={() => { hear(true); setAuto(true) }}><Icon name="sound" />Ride with sound</button><button type="button" className="button ghost" onClick={() => { hear(false); setAuto(true) }}><Icon name="play" />Ride quietly</button></div><p className="t-where">Or scroll to drive it yourself.</p></>}
+              {c.start && state === 'ready' && <><div className="actions"><button type="button" className="button gold" onClick={() => { hear(true); setAuto(true) }}><Icon name="sound" />Ride with sound</button><button type="button" className="button ghost" onClick={() => { hear(false); setAuto(true) }}><Icon name="play" />Ride quietly</button></div><p className="t-where">Or drive it yourself: one click on <b>Forward</b> takes you to the next stop. Scrolling works too.</p></>}
             </div>
           </section>
         )
       })}</main>
       {awardBox}
       <nav className="t-line" aria-label="Stops">
-        <button type="button" onClick={() => press(now - 1)} disabled={now === 0} aria-label="Previous stop"><Icon name="back" /></button>
+        <button type="button" className="t-gear" onClick={() => press(now - 1)} disabled={now === 0} aria-label="Reverse to the previous stop" title="One click drives back to the previous stop"><Icon name="back" />Reverse</button>
         <button type="button" className="t-play" onClick={() => setAuto(!auto)} aria-label={auto ? 'Pause the automatic ride' : 'Play the automatic ride'}><Icon name={auto ? 'pause' : 'play'} /></button>
         <ol ref={line}>{chapters.map(([name, i, id]) => <li key={id} className={i < now ? 'past' : ''}><a href={`#${id}`} aria-current={chapter[2] === id ? 'step' : undefined} onClick={(e) => { e.preventDefault(); press(i) }}>{name}</a></li>)}<li className="t-cab" ref={dot} aria-hidden="true" /></ol>
-        <p className="t-count">Stop {now + 1} of {cards.length}</p>
-        <button type="button" onClick={() => press(now + 1)} disabled={now === cards.length - 1} aria-label="Next stop"><Icon name="next" /></button>
+        <p className="t-count"><span>Stop </span>{now + 1}/{cards.length}</p>
+        <button type="button" className={`t-gear${now === 0 && state === 'ready' && !auto ? ' try' : ''}`} onClick={() => press(now + 1)} disabled={now === cards.length - 1} aria-label="Forward to the next stop" title="One click drives to the next stop">Forward<Icon name="next" /></button>
       </nav>
     </div>
   )

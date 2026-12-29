@@ -4,9 +4,10 @@ import BackToRide from './BackToRide'
 import Consent from './Consent'
 import Icon from './Icons'
 
-export function Links({ items }) {
+// The first link is the main one. `plain` keeps small lists of links as text.
+export function Links({ items, plain }) {
   return (
-    <ul className="links">
+    <ul className={plain ? 'links' : 'links buttons'}>
       {items.map(([label, href]) => <li key={href}><a href={href}>{label}<Icon name={href.startsWith('http') ? 'arrow' : 'next'} size={14} /></a></li>)}
     </ul>
   )

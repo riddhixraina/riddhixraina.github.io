@@ -1,6 +1,6 @@
-import { logos } from '../data/tech'
+import { dark, logos } from '../data/tech'
 
-const Logo = ({ name, alt = '' }) => <img src={`/logos/${logos[name]}.svg`} alt={alt} title={alt || undefined} width="20" height="20" loading="lazy" />
+const Logo = ({ name, alt = '' }) => <img className={dark.has(logos[name]) ? 'dark' : undefined} src={`/logos/${logos[name]}.svg`} alt={alt} title={alt || undefined} width="20" height="20" loading="lazy" />
 
 // "Python, React" becomes a row of logos with their names
 export default function Tech({ of, label = 'Built with' }) {

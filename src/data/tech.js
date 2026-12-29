@@ -27,3 +27,6 @@ export const logos = {
   'SQL Server': 'sqlserver', Redis: 'redis', gRPC: 'grpc', Azure: 'azure', 'GitHub Actions': 'github-actions', Playwright: 'playwright', pandas: 'pandas', Swift: 'swift', LangGraph: 'langgraph', OpenSearch: 'opensearch',
   AWS: 'aws', 'AWS CDK': 'cdk', 'AWS Lambda': 'aws-lambda', 'Amazon Bedrock': 'bedrock', DynamoDB: 'dynamodb', Rekognition: 'rekognition', 'Amazon Lex': 'lex', NKI: 'neuron',
 }
+
+// Marks drawn in black or navy. They get a pale backing on dark sections.
+export const dark = new Set(['nextjs', 'duckdb', 'openai', 'elevenlabs', 'mapbox', 'langgraph', 'sqlite', 'opensearch', 'pandas', 'aws', 'playwright', 'postgresql', 'grpc'])

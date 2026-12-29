@@ -14,6 +14,7 @@ import LeakFigure from '../figures/LeakFigure'
 import Pipeline from '../figures/Pipeline'
 import RequestsFigure from '../figures/RequestsFigure'
 import RouteFigure from '../figures/RouteFigure'
+import Trophies from '../components/Trophies'
 import { Photos } from './Case'
 
 const YEARS = [2022, 2023, 2024, 2025, 2026]
@@ -83,7 +84,7 @@ export default function Home() {
         <section className="scene pod">
           <div className="wrap split mid">
             <div>
-              <p className="tag">2nd place, Bilt Hackathon</p>
+              <p className="tag"><Trophies of="2nd" />2nd place, Bilt Hackathon</p>
               <h2>Pod</h2>
               <p className="lead">Four AI agents can fill your grocery cart. None of them can spend your money.</p>
               <p>Neighbors in one building pool their carts to reach the delivery minimum, and each pays only their own share. I wrote the agents, the AWS infrastructure and most of the app.</p>
@@ -125,9 +126,9 @@ export default function Home() {
         <section className="scene bill">
           <div className="wrap split mid flip">
             <div>
-              <p className="tag">1st place, Pulse Foundry</p>
+              <p className="tag"><Trophies of="1st" />1st place, Pulse Foundry</p>
               <h2>Wound-care billing</h2>
-              <p className="lead">The records API refused about 30% of my requests. I finished with every record.</p>
+              <p className="lead">The source API rejected about 30% of my requests. I still finished with every record.</p>
               <p>A language model reads the clinical notes, but it never decides what gets billed. Each fact has to point to a sentence in the note.</p>
               <Tech of={tech['wound-care-billing']} />
               <Links items={[['Read the case study', '/work/wound-care-billing/']]} />
@@ -236,7 +237,7 @@ export default function Home() {
       <section className="expertise" id="expertise"><div className="wrap split">
         <div className="hw"><h2>What I work with</h2><img src="/img/hardware.webp" width="900" height="1200" loading="lazy" alt="Riddhi smiling and holding an open piece of server hardware" /></div>
         <ul>{expertise.map((e) => (
-          <li key={e.area}><h3>{e.area}</h3><p>{e.text}</p><Tech of={e.tools} label="Tools" /><Links items={e.proof} /></li>
+          <li key={e.area}><h3>{e.area}</h3><p>{e.text}</p><Tech of={e.tools} label="Tools" /><Links items={e.proof} plain /></li>
         ))}</ul>
       </div></section>
 

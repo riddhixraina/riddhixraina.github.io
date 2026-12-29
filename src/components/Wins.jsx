@@ -4,6 +4,9 @@ import { Links } from './Layout'
 import Shot from './Shot'
 import Tech from './Tech'
 import { tech } from '../data/tech'
+import { Placed } from './Trophies'
+
+export const Stats = ({ of }) => <dl className="stats">{of.map(([n, what]) => <div key={what}><dt>{what}</dt><dd>{n}</dd></div>)}</dl>
 
 // The screens sit in a stack. Scrolling the list lifts the front one away.
 export default function Wins() {
@@ -20,7 +23,7 @@ export default function Wins() {
     <section className="wins" id="wins">
       <div className="wrap wins-head">
         <h2>Eight hackathon wins</h2>
-        <p>Three first places, three seconds, and awards for the best use of Databricks and Cloudflare. All of them were built with a team, against a clock.</p>
+        <p>Three 1st places, three 2nd places, and prizes for Best Use of Databricks, Best Use of Cloudflare and Best Project. I entered every one with a team, against the clock.</p>
       </div>
       <div className="wrap wins-body">
         <div className="stage" aria-hidden="true">
@@ -33,13 +36,14 @@ export default function Wins() {
         </div>
         <ol className="win-list" ref={list}>
           {wins.map((w, i) => (
-            <li key={w.key} id={`win-${w.key}`} data-i={i} className={i === active ? 'on' : ''} style={{ '--tint': w.tint }}>
+            <li key={w.key} id={`win-${w.key}`} data-i={i} className={i === active ? 'on' : ''}>
               <div className="win-img"><Shot name={w.key} sizes="(max-width: 899px) 92vw, 62vw" /></div>
               <div>
-                <p className="placed">{w.results.map((r) => <b key={r}>{r}</b>)}</p>
+                <Placed results={w.results} />
                 <h3>{w.name}</h3>
                 <p className="where">{w.event}, {w.date}</p>
                 <p>{w.text}</p>
+                {w.stats && <Stats of={w.stats} />}
                 <Tech of={tech[w.links[0][1].split('/')[2]]} />
                 <Links items={w.links} />
               </div>

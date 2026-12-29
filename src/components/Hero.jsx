@@ -1,6 +1,7 @@
-import { site, wins } from '../data/site'
+import { numbers, site, wins } from '../data/site'
 import Icon from './Icons'
 import { Socials } from './Layout'
+import Trophies from './Trophies'
 
 export default function Hero() {
   return (
@@ -22,8 +23,9 @@ export default function Hero() {
           <img className="p-main" src="/img/portrait-1000.webp" srcSet="/img/portrait-560.webp 560w, /img/portrait-1000.webp 1000w" sizes="(max-width: 899px) 62vw, 29vw" width="1000" height="1250" fetchPriority="high" alt="Riddhi Raina Prasad, smiling, in a black blazer" />
         </div>
       </div>
+      <dl className="wrap numbers">{numbers.map(([n, what]) => <div key={n}><dt>{what}</dt><dd>{n}</dd></div>)}</dl>
       <ul className="wrap hero-wins" aria-label="Eight hackathon wins">
-        {wins.map((w) => <li key={w.key}><a href={`#win-${w.key}`}><b>{w.name}</b><span>{w.results[0]}</span></a></li>)}
+        {wins.map((w) => <li key={w.key}><a href={`#win-${w.key}`}><Trophies of={w.results[0]} size={18} /><b>{w.name}</b><span>{w.results[0]}</span></a></li>)}
       </ul>
     </section>
   )
